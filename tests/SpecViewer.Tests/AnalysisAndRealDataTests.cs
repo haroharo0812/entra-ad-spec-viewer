@@ -563,7 +563,7 @@ public class KnownDatasetCountsTests
     [InlineData("intune-spec-sheets", 554, 43)]
     [InlineData("m365-copilot-spec-sheets", 438, 55)]
     [InlineData("mde-spec-sheets", 607, 63)]
-    [InlineData("oracle-database-spec-sheets", 459, 66)]
+    [InlineData("oracle-database-spec-sheets", 459, 79)]
     [InlineData("postgresql-spec-sheets", 587, 65)]
     [InlineData("powerplatform-spec-sheets", 337, 39)]
     [InlineData("windows-kitting-spec-sheets", 477, 51)]

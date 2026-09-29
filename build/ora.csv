@@ -1,0 +1,512 @@
+﻿フォルダー,出典ID,出典原題,パラメータID,パラメータ,既定値,設定可能範囲・上限,判定,本文に無い語,URL
+oracle-database-spec-sheets,S01,,REL-001,最新リリース名,Oracle AI Database 26ai,23ai を置き換える LTS,要確認,LTS,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,EDN-012,SQL Firewall,26ai で本体同梱,従来は Database Vault 等が前提,要確認,Vault,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,PRC-020,接続方式,専用サーバ（既定）／共有サーバ／DRCP／CMAN-TDM,26ai は DRCP の複数名前付きプールに対応,要確認,DRCP / CMAN-TDM,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,STO-023,AI Vector Search 利用の COMPATIBLE,23.4.0 以上,26ai の新ベクトル機能は 23.6.0 以上,要確認,23.4.0 / 23.6.0,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,SEC-015,RMAN バックアップ暗号化の既定アルゴリズム,AES256（26ai）,—,要確認,256 / AES256,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,SEC-021,開発者ロール,DB_DEVELOPER_ROLE,23ai で追加,要確認,DB_DEVELOPER_ROLE,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,SEC-022,スキーマ権限,26ai で追加,スキーマ全体に対する権限付与,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,DTY-012,インライン LOB の最大サイズ（26ai）,"8,000 バイト",従来より拡大,要確認,"8,000",https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,DTY-013,BOOLEAN,23ai／26ai で追加,SQL の型として使用可,要確認,SQL,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,DTY-015,Unicode 対応（26ai）,Unicode 15.0／17.0、GB18030-2022、IVS 対応,—,要確認,15.0 / 17.0 / 18030 / Unicode / GB18030-2022 / IVS,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,VEC-017,ベクトル索引の種類,HNSW（メモリ）／IVF（ディスク）／Hybrid Vector Index,26ai でローカル HNSW・スカラー量子化・RAC 分散に対応,要確認,Hybrid,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,VEC-020,埋め込み生成,In-Database ONNX または外部生成,26ai で ONNX モデルが DB オブジェクト化,要確認,In-Database / ONNX,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,AUD-011,列レベルのオブジェクト監査,26ai で追加,表・ビューの列単位で監査,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,HAV-013,Globally Distributed Database のレプリケーション,Raft レプリケーション（26ai）／Data Guard,HA 用 GoldenGate レプリケーションは廃止,要確認,Raft,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,HAV-015,SE2 向け HA,Standard Edition High Availability,26ai で DBCA 対応,要確認,Standard / Edition / High / Availability / DBCA,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,BKP-007,フラッシュバックログの既定配置,高速リカバリ領域（FRA）,26ai では FRA 外の高速ディスクに配置可能,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,BKP-013,Data Pump の 26ai 追加 TRANSFORM,LONG_TO_LOB／CONSTRAINT_NOVALIDATE／XMLTYPE_STORAGE_CLAUSE,並列索引作成パラメータも追加,要確認,LONG_TO_LOB / CONSTRAINT_NOVALIDATE / XMLTYPE_STORAGE_CLAUSE,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,BKP-015,RMAN の不変バックアップ,26ai で追加,改変不可のバックアップ作成,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-001,AI Vector Search（VECTOR 型・索引）,利用可,COMPATIBLE 23.4.0 以上（新機能は 23.6.0 以上）,要確認,23.4.0 / 23.6.0 / COMPATIBLE,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-002,Hybrid Vector Index,26ai で追加,テキスト＋ベクトルの統合索引,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-003,SPARSE／BINARY ベクトル,26ai で追加,クライアント・PL/SQL も対応,要確認,SQL,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-004,RAC での分散・複製 HNSW 索引,26ai で追加,スカラー量子化にも対応,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-005,ONNX モデルの DB オブジェクト化,26ai で追加,大規模モデル・画像トランスフォーマ対応,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-006,Select AI,26ai の機能領域として記載,主たる提供先は Autonomous AI Database,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-007,JSON Relational Duality View,利用可,26ai で計算フィールド・GraphQL 拡張・移行ツール追加,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-008,JSON Collection／JSON Schema,26ai で追加,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-009,BOOLEAN データ型,利用可,SQL*Plus・各ドライバ対応,要確認,SQL / Plus,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-010,IF [NOT] EXISTS,利用可,DDL の冪等化に有効,要確認,DDL,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-011,FROM 句なし SELECT,利用可,DUAL が不要に,要確認,DUAL,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-012,GROUP BY 別名・位置指定／GROUP BY ALL,利用可,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-013,QUALIFY 句,利用可,分析関数の結果を直接絞り込み,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-014,Table Value Constructor,利用可,"VALUES (...),(...)",要確認,VALUES,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-015,UPDATE／DELETE の直接結合,利用可,T-SQL からの移植性が向上,要確認,T-SQL,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-016,DATEADD／DATEDIFF／カレンダー関数／UUID 生成,利用可,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-017,Schema Annotations／Data Use Case Domains,利用可,メタデータ・業務ドメインの宣言,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-018,Assertion 制約,26ai で追加,複数表にまたがる宣言的制約,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-019,Lock-Free Reservation,26ai で追加,ホットな行の競合緩和,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-021,Sessionless Transactions,26ai で追加,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-022,"Wide Tables（4,096 列）",MAX_COLUMNS=EXTENDED,"既定は 1,000 列",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-023,Partition by Expression,26ai で追加,式によるパーティション化,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-025,Globally Distributed DB の Raft レプリケーション,26ai で追加,ディレクトリベースシャーディングも追加,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-026,SQL Firewall 同梱,26ai で追加,本体機能として提供,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-027,耐量子暗号（PQC）,26ai で追加,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-028,AES-XTS による TDE 表領域暗号化,26ai で追加,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-029,多要素認証（MFA）,26ai で追加,OCI IAM／Cisco Duo 等,要確認,OCI / IAM / Cisco / Duo,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-030,統合メモリ管理（Unified Memory）,26ai で追加,MEMORY_SIZE,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-032,Oracle Update Advisor／SQL Diagnostic Report,26ai で追加,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-033,AutoUpgrade の RU アップグレード対応,26ai で追加,REST API、TDE 環境対応、異システムへの unplug-plug,要確認,REST / API / TDE / unplug-plug,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-034,Oracle AI Database を Redis サーバとして利用,26ai で追加,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-035,MLE（JavaScript）モジュール／SODA API,26ai で追加,MLE_PROG_LANGUAGES で制御,要確認,MLE_PROG_LANGUAGES,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-036,SQL/PGQ（プロパティグラフ）,利用可,Spatial and Graph は追加ライセンス不要,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-037,Apache Iceberg／データレイク連携,26ai で追加,DATALAKE_ACCELERATOR_CONFIG（RU 23.26.3）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S01,,FTR-038,TxEventQ の Kafka API,26ai で追加,Python／REST ドライバ、Saga API も追加,要確認,Python / REST / Saga / API,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/
+oracle-database-spec-sheets,S02,,PRC-021,リスナー既定ポート,TCP 1521,変更可,要確認,1521 / TCP,https://docs.oracle.com/en/database/oracle/oracle-database/26/index.html
+oracle-database-spec-sheets,S02,,SEC-023,管理権限の種類,SYSDBA／SYSOPER／SYSBACKUP／SYSDG／SYSKM／SYSRAC,職務分離の基礎,要確認,SYSDBA / SYSOPER / SYSBACKUP / SYSDG / SYSKM / SYSRAC,https://docs.oracle.com/en/database/oracle/oracle-database/26/index.html
+oracle-database-spec-sheets,S02,,LOG-018,識別子の最大長,128 バイト（12.2 以降）,12.1 以前は 30 バイト,要確認,128 / 12.2 / 12.1,https://docs.oracle.com/en/database/oracle/oracle-database/26/index.html
+oracle-database-spec-sheets,S02,,MSS-006,識別子長,SQL Server：128 文字,Oracle：128 バイト（12.2 以降）,要確認,12.2,https://docs.oracle.com/en/database/oracle/oracle-database/26/index.html
+oracle-database-spec-sheets,S02,,MSS-022,既定ポート,SQL Server：TCP 1433,Oracle：TCP 1521,要確認,1433 / Server / TCP / 1521,https://docs.oracle.com/en/database/oracle/oracle-database/26/index.html
+oracle-database-spec-sheets,S03,,REL-012,19c Premier Support 終了,2029-12-31,—,本文なし,,https://www.oracle.com/us/assets/lifetime-support-technology-069183.pdf
+oracle-database-spec-sheets,S03,,REL-018,Premier Support の標準期間,5 年,LTS のみ Extended 最大 3 年,本文なし,,https://www.oracle.com/us/assets/lifetime-support-technology-069183.pdf
+oracle-database-spec-sheets,S04,,REL-012,19c Premier Support 終了,2029-12-31,—,本文なし,,https://mikedietrichde.com/2024/11/20/important-update-to-oracle-database-19c-support-timelines/
+oracle-database-spec-sheets,S04,,REL-013,19c Extended Support,2030-01-01 〜 2032-12-31,有償,本文なし,,https://mikedietrichde.com/2024/11/20/important-update-to-oracle-database-19c-support-timelines/
+oracle-database-spec-sheets,S04,,REL-014,19c の Java 8 関連除外開始,2027-05-01,AIX／zLinux／HP-UX／Solaris／Windows が対象,本文なし,,https://mikedietrichde.com/2024/11/20/important-update-to-oracle-database-19c-support-timelines/
+oracle-database-spec-sheets,S04,,REL-015,21c Premier Support 終了,2027-07-31,Extended なし,本文なし,,https://mikedietrichde.com/2024/11/20/important-update-to-oracle-database-19c-support-timelines/
+oracle-database-spec-sheets,S04,,REL-016,23ai／26ai Premier Support 終了,2031-12-31,2029-12-31 から 2 年延長,本文なし,,https://mikedietrichde.com/2024/11/20/important-update-to-oracle-database-19c-support-timelines/
+oracle-database-spec-sheets,S04,,REL-017,23ai／26ai Extended Support,未確定（TBD）,MOS Note 742060.1 で TBD 表記,本文なし,,https://mikedietrichde.com/2024/11/20/important-update-to-oracle-database-19c-support-timelines/
+oracle-database-spec-sheets,S05,,REL-001,最新リリース名,Oracle AI Database 26ai,23ai を置き換える LTS,本文なし,,https://mikedietrichde.com/2025/10/14/oracle-ai-database-26ai-replaces-oracle-database-23ai/
+oracle-database-spec-sheets,S05,,REL-002,26ai の内部バージョン,23.26.x,23.26.0（2025-10）〜23.26.3（2026-07）,本文なし,,https://mikedietrichde.com/2025/10/14/oracle-ai-database-26ai-replaces-oracle-database-23ai/
+oracle-database-spec-sheets,S05,,REL-003,版数の構成,基底.年.四半期RU,23＝基底、26＝西暦下2桁、0-3＝四半期,本文なし,,https://mikedietrichde.com/2025/10/14/oracle-ai-database-26ai-replaces-oracle-database-23ai/
+oracle-database-spec-sheets,S05,,REL-006,RU の提供間隔,四半期（1・4・7・10 月）,—,本文なし,,https://mikedietrichde.com/2025/10/14/oracle-ai-database-26ai-replaces-oracle-database-23ai/
+oracle-database-spec-sheets,S05,,REL-022,23ai から 26ai への移行,RU 適用（アップグレード不要）,23.26.0 以降を適用,本文なし,,https://mikedietrichde.com/2025/10/14/oracle-ai-database-26ai-replaces-oracle-database-23ai/
+oracle-database-spec-sheets,S06,,REL-004,VERSION の表記,23.0.0.0.0,major.0.0.0.0 形式（従来どおり）,要確認,major.0.0.0.0,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,REL-005,VERSION_FULL の表記,例 23.26.0.24.03,5 セグメント（基底・年・RU 四半期・MRP・recut）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,REL-023,26ai の対応アップグレード手段,AutoUpgrade／Replay Upgrade,DBUA・手動方式は廃止,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,PRC-022,32 ビットクライアント,26ai で廃止,64 ビットクライアントへ移行,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,STO-027,新規 DB の既定表領域形式（26ai）,SYSTEM／SYSAUX／USERS が BIGFILE,既存 DB は影響なし,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,SEC-002,従来型監査の状態（26ai）,廃止（新規作成・変更不可）,既存ポリシーは動作し削除のみ可,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,SEC-010,ENCRYPTION_WALLET_LOCATION,26ai で廃止,WALLET_ROOT へ移行,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,SEC-012,ENCRYPT_NEW_TABLESPACES,非推奨,TABLESPACE_ENCRYPTION が優先,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,SEC-013,TLS の対応バージョン,TLS 1.2／1.3,TLS 1.0／1.1 は 26ai で廃止。推奨は 1.3,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,SEC-017,10G パスワードベリファイア,26ai で廃止,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,NEW-030,TIME_AT_DBTIMEZONE,既定は従来動作（OS 時刻）,SYSDATE／SYSTIMESTAMP を PDB タイムゾーンに従わせる,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,PDB-015,PDB のタイムゾーン（26ai）,PDB 単位で SYSDATE／SYSTIMESTAMP を管理可能,既定は従来動作,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,HAV-013,Globally Distributed Database のレプリケーション,Raft レプリケーション（26ai）／Data Guard,HA 用 GoldenGate レプリケーションは廃止,要確認,Raft,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-001,従来型監査,26ai で廃止,統合監査へ移行。既存は削除のみ可,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-002,DBUA・手動アップグレード,26ai で廃止,AutoUpgrade／Replay Upgrade のみ,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-003,旧エクスポート exp,26ai で廃止,expdp（Data Pump）へ,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-004,EM Database Express,26ai で廃止（21c で非推奨）,OCI DB Management／EM Cloud Control／SQL Developer へ,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-005,Data Recovery Advisor,26ai で廃止,LIST/ADVISE/REPAIR/CHANGE FAILURE が使用不可。代替なし,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-006,TLS 1.0／1.1,26ai で廃止,TLS 1.2／1.3 を使用,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-007,32 ビット Oracle DB クライアント,26ai で廃止,64 ビットへ,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-008,Oracle Database 10G パスワードベリファイア,26ai で廃止,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-009,ENCRYPTION_WALLET_LOCATION,26ai で廃止,WALLET_ROOT へ,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-010,ADD_SSLV3_TO_DEFAULT（SSLv3）,26ai で廃止,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-012,ストアドアウトライン,26ai が最終リリース,SQL 計画ベースラインへ移行,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-013,Enterprise User Security（EUS）,非推奨,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-014,SQLJ／Messaging Gateway／DBMS_HANG_MANAGER,非推奨,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-015,JDBC-OCI（Thick）ドライバ,非推奨,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-016,OPatch／OPatchAuto の out-of-place パッチ適用,非推奨,Gold Image ベースへ,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-017,Zero Downtime Upgrade（ZDU）,非推奨,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-018,Oracle OLAP,非推奨期間の延長,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-019,V$PQ_SLAVE／V$RECOVERY_SLAVE,非推奨ビュー,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,DEP-023,Globally Distributed DB の GoldenGate HA レプリケーション,26ai で廃止,Raft レプリケーション等へ,要確認,Raft,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S06,,BKP-011,Data Recovery Advisor,26ai で廃止,代替機能なし,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-changes-deprecations-desupports.html
+oracle-database-spec-sheets,S07,,REL-019,直接アップグレード可能な元リリース,19c／21c,18c 以前は不可（経由が必要）,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-releases-that-support-direct-upgrade.html
+oracle-database-spec-sheets,S07,,REL-020,12.2／18c の経路,21c を経由,その後 26ai へ,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-releases-that-support-direct-upgrade.html
+oracle-database-spec-sheets,S07,,REL-021,12.1／11.2.0.3-0.4 の経路,12.2 → 21c → 26ai,二段階経由,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/upgrd/oracle-database-releases-that-support-direct-upgrade.html
+oracle-database-spec-sheets,S08,,REL-007,26ai オンプレ GA（Linux x86-64 EE）,2026-01-27（23.26.1）,他プラットフォームは順次,一致,,https://www.geraldonit.com/oracle-ai-database-generally-available-on-premises-linux/
+oracle-database-spec-sheets,S08,,REL-008,23.3.0 初版,2023-04,23ai の初期リリース,一致,,https://www.geraldonit.com/oracle-ai-database-generally-available-on-premises-linux/
+oracle-database-spec-sheets,S08,,FRE-011,26ai の GA プラットフォーム,Linux x86-64（2026-01-27）,他は順次（時期は未確認）,一致,,https://www.geraldonit.com/oracle-ai-database-generally-available-on-premises-linux/
+oracle-database-spec-sheets,S09,,STO-031,初期エクステントの最小ブロック数,2 ブロック,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-001,制御ファイルの最小数,1（2 以上を強く推奨）,別デバイスへの多重化を推奨,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-002,制御ファイルの最大サイズ,"201,031,680 論理ブロック",—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-003,データブロックサイズ（最小）,"2,048 バイト",OS の物理ブロックサイズの倍数,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-004,データブロックサイズ（最大）,32 KB,OS 依存,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-005,データファイルあたりの最大ブロック数,通常 2^22−1,プラットフォーム依存,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-006,表領域あたりのデータファイル数,"通常 1,023",OS 依存,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-007,データベースあたりのデータファイル数,"65,533",OS により少ない場合あり,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-008,データベースあたりの表領域数,64 K,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-009,BIGFILE 表領域のブロック数,約 2^32（約 40 億）,8K ブロックで 32 TB、32K ブロックで 128 TB,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-010,SMALLFILE 表領域,"1,023 ファイル × 約 2^22 ブロック",—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-011,REDO ログファイル最小サイズ,4 MB,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-012,REDO ログファイル最大サイズ,OS 上限（通常 2 TB）,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-013,REDO ログファイル数,MAXLOGFILES（CREATE DATABASE）で決定,グループあたりのメンバー数に定義上の上限なし,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-014,ディクショナリ管理表領域のエクステント上限,4 GB × 物理ブロックサイズ（K/M 修飾子あり）,修飾子なしは 4 GB,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-015,ローカル管理（UNIFORM）表領域のエクステント上限,256 KB × 物理ブロックサイズ,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-016,データファイル最大サイズ,OS のファイルサイズ上限,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,PHY-017,MAXEXTENTS,表領域の既定記憶域または DB_BLOCK_SIZE から導出,上限は未定義,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,MSS-007,DB サイズ,"SQL Server：524,272 TB",Oracle：BIGFILE 1 表領域で 32 TB（8K）〜128 TB（32K）、表領域 64K,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S09,,MSS-009,ファイル数,"SQL Server：1 DB に 32,767 ファイル","Oracle：1 DB に 65,533、1 表領域に通常 1,023",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/physical-database-limits.html
+oracle-database-spec-sheets,S10,,NEW-001,MAX_COLUMNS（RU 23.4）,STANDARD,"STANDARD＝1,000 列／EXTENDED＝4,096 列",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-001,表あたりの列数,"1,000（MAX_COLUMNS=STANDARD）","EXTENDED で 4,096（26ai 以降）",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-002,索引あたりの列数,32,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-003,ビットマップ索引の列数,30,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-004,索引キーの合計サイズ,ブロックサイズの約 75%（オーバーヘッド控除）,8K ブロックで約 6 KB,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-005,表・索引あたりのパーティション数,"1024K − 1（1,048,575）",—,要確認,"1,048,575",https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-006,コンポジット表のサブパーティション数,1024K − 1,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-007,パーティションキーの列数,16,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-008,線形パーティションキーの長さ,4 KB − オーバーヘッド,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-009,データベースあたりの制約数,"4,294,967,293",—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-010,ディクショナリ管理オブジェクト数,"4,254,950,911 − オーバーヘッド",—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-011,ユーザー・ロールの最大数,"2,147,483,638",—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-012,WHERE 句の副問い合わせネスト,255,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-013,クラスタ表あたりの表数,32,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-014,セッションあたりの一時表領域数,16,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-015,ストアドパッケージの最大サイズ,"約 6,000,000 行",—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-016,SCN の最大値,"9,223,090,561,878,065,152",—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,LOG-017,表あたりの索引数／行数／DB あたりの表数,定義なし（Not defined）,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,MSS-001,表あたりの列数,"SQL Server：1,024（スパース列セット 30,000）","Oracle：1,000／EXTENDED 4,096",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,MSS-002,索引キーの列数,SQL Server：32,Oracle：32（ビットマップ 30）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,MSS-003,索引キーのサイズ,"SQL Server：クラスタ化 900／非クラスタ化 1,700 バイト",Oracle：ブロックサイズの約 75%,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,MSS-010,パーティション数,"SQL Server：15,000",Oracle：1024K−1,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,MSS-014,副問い合わせのネスト,SQL Server：32,Oracle：255（WHERE 句）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,MSS-016,非クラスタ化索引数,SQL Server：999,Oracle：表あたりの索引数は定義なし,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S10,,FTR-022,"Wide Tables（4,096 列）",MAX_COLUMNS=EXTENDED,"既定は 1,000 列",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/logical-database-limits.html
+oracle-database-spec-sheets,S11,,FRE-001,Free の CPU 上限,2 コア,超過分は使用しない,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinl/licensing-restrictions.html
+oracle-database-spec-sheets,S11,,FRE-002,Free のメモリ上限,2 GB,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinl/licensing-restrictions.html
+oracle-database-spec-sheets,S11,,FRE-003,Free のユーザーデータ上限,12 GB,超過時 ORA-12954,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinl/licensing-restrictions.html
+oracle-database-spec-sheets,S11,,FRE-004,Free のインストール数,1 論理環境（VM／コンテナ／物理）に 1,違反時 ORA-00442,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinl/licensing-restrictions.html
+oracle-database-spec-sheets,S11,,FRE-005,Free の制限解除,EE へのアップグレード,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/xeinl/licensing-restrictions.html
+oracle-database-spec-sheets,S12,,EDN-001,SE2 のソケット上限,2 ソケット,超過構成は不可,照合語なし,,https://www.oracle.com/database/technologies/standard-edition-2-faq.html
+oracle-database-spec-sheets,S12,,EDN-002,SE2 の CPU スレッド上限,16 スレッド,製品側で上限が効く,照合語なし,,https://www.oracle.com/database/technologies/standard-edition-2-faq.html
+oracle-database-spec-sheets,S12,,EDN-003,SE2 の RAC 対応,不可（19c 以降）,18c 以前は可,照合語なし,,https://www.oracle.com/database/technologies/standard-edition-2-faq.html
+oracle-database-spec-sheets,S13,,EDN-004,SE2 の Partitioning,利用不可,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,EDN-005,SE2 の Database In-Memory,利用不可,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,EDN-006,SE2 の Data Guard,利用不可,Standard Edition HA は別途あり,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,EDN-007,SE2 の Diagnostics／Tuning Pack,利用不可,AWR／ASH／ADDM が使えない,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,EDN-008,EE の RAC,有償オプション,RAC One Node も同様,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,EDN-009,EE の Data Guard（REDO 適用）,標準機能（追加費用なし）,読み取り利用は Active Data Guard（有償）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,EDN-010,Machine Learning（旧 Advanced Analytics）,追加ライセンス不要,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,EDN-011,Spatial and Graph,追加ライセンス不要,Property Graph・RDF を含む,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,EDN-013,Automatic Indexing,EE-ES（Exadata）限定,オンプレ EE では不可,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,EDN-014,Real-Time Statistics／SQL Quarantine／Automatic Zone Maps,EE-ES（Exadata）限定,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,EDN-015,Hybrid Columnar Compression,対象ストレージ限定,EE は ZFS／Axiom／FS1、EE-ES は Exadata,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,EDN-017,Base Database Service の階層,SE／EE／EE-HP／EE-EP,階層により同梱オプションが異なる,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,LIC-008,機能使用実績の記録先,DBA_FEATURE_USAGE_STATISTICS,オプション使用の判定材料になる,要確認,DBA_FEATURE_USAGE_STATISTICS,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,LIC-009,Multitenant なしで使える PDB 数,3,4 個目から Multitenant オプション,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,LIC-010,EE＋Multitenant の PDB 上限,252,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,LIC-011,EE-ES（Exadata）の PDB 上限,4096,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,LIC-012,主な有償オプション,RAC／Multitenant／Partitioning／In-Memory／Advanced Compression／Advanced Security／Database Vault／Label Security／Active Data Guard／OLAP／Real Application Testing,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,LIC-013,主な管理パック,Diagnostics Pack／Tuning Pack,Tuning Pack は Diagnostics Pack が前提,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,OPT-015,SQL Quarantine の制御,OPTIMIZER_CAPTURE_SQL_QUARANTINE／OPTIMIZER_USE_SQL_QUARANTINE,Exadata 限定機能,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,PDB-005,ライセンス上の PDB 上限,オプションなし 3／EE＋Multitenant 252／EE-ES 4096,Free は 16 とされる,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,AUD-003,AWR／ASH／ADDM のライセンス,Diagnostics Pack（有償・EE のみ）,SE2 では利用不可,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,AUD-004,SQL Tuning Advisor 等,Tuning Pack（Diagnostics Pack が前提）,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,HAV-006,Active Data Guard の機能,読み取り、DML リダイレクト、Far Sync、自動ブロック修復,有償オプション,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,MSS-023,性能履歴の標準機能,SQL Server：クエリストア（追加費用なし）,Oracle：AWR（Diagnostics Pack が必要）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,MSS-024,パーティショニングの課金,SQL Server：標準機能（2016 SP1 以降は Standard も可）,Oracle：有償オプション,要確認,2016 / SP1,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,MSS-025,クラスタ構成,SQL Server：FCI（待機系は非アクティブ）,Oracle：RAC（全ノードアクティブ、有償オプション）,要確認,FCI,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S13,,FTR-036,SQL/PGQ（プロパティグラフ）,利用可,Spatial and Graph は追加ライセンス不要,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/Licensing-Information.html
+oracle-database-spec-sheets,S14,,DTY-014,既定キャラクタセット,AL32UTF8（推奨）,CDB 単位で決定,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/CDBs-and-PDBs.html
+oracle-database-spec-sheets,S14,,PDB-001,対応アーキテクチャ,CDB のみ（21c 以降）,非 CDB は存在しない,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/CDBs-and-PDBs.html
+oracle-database-spec-sheets,S14,,PDB-006,CDB に必須のコンテナ,CDB$ROOT（1 個）／PDB$SEED（1 個）,PDB$SEED は変更・削除不可,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/CDBs-and-PDBs.html
+oracle-database-spec-sheets,S14,,PDB-007,CDB 共有の要素,インスタンス／制御ファイル／REDO／アーカイブ REDO,UNDO は既定共有（ローカル UNDO 構成で PDB 別）,要確認,REDO / UNDO,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/CDBs-and-PDBs.html
+oracle-database-spec-sheets,S14,,PDB-008,PDB 固有の要素,データファイル／表領域／スキーマ／ローカルユーザー,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/CDBs-and-PDBs.html
+oracle-database-spec-sheets,S14,,PDB-009,共通ユーザーの命名,C## 接頭辞,SYS は共通ユーザー,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/CDBs-and-PDBs.html
+oracle-database-spec-sheets,S14,,PDB-010,PDB 間アクセス,データベースリンクが必要,例外：CONTAINERS() 句、アプリケーションコンテナのデータリンク,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/CDBs-and-PDBs.html
+oracle-database-spec-sheets,S14,,PDB-012,アプリケーションコンテナ,アプリケーションルート＋アプリケーション PDB,CDB あたり 0 個以上,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/CDBs-and-PDBs.html
+oracle-database-spec-sheets,S14,,PDB-013,PDB 名の名前空間,CDB 内で一意（大文字小文字を区別しない）,ネットサービス名の規則に従う,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/CDBs-and-PDBs.html
+oracle-database-spec-sheets,S14,,PDB-014,キャラクタセットの決定単位,CDB,AL32UTF8 推奨,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/CDBs-and-PDBs.html
+oracle-database-spec-sheets,S14,,DEP-024,非 CDB アーキテクチャ,21c で廃止,CDB のみ,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/CDBs-and-PDBs.html
+oracle-database-spec-sheets,S15,,PDB-002,MAX_PDBS の既定値,エディションにより 5／254／4098,範囲 0 〜 既定値,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MAX_PDBS.html
+oracle-database-spec-sheets,S15,,PDB-003,MAX_PDBS の設定方法,ALTER SYSTEM SET MAX_PDBS=n SCOPE=SPFILE SID='*',CDB ルートまたはアプリケーションルートで実行,要確認,SCOPE / SPFILE,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MAX_PDBS.html
+oracle-database-spec-sheets,S15,,PDB-004,MAX_PDBS のカウント対象外,PDB$SEED／アプリケーションシード／アプリケーションルートクローン,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MAX_PDBS.html
+oracle-database-spec-sheets,S15,,MSS-008,DB／インスタンス数,"SQL Server：1 インスタンスに 32,767 DB、1 台 50 インスタンス",Oracle：1 インスタンス 1 CDB、PDB は MAX_PDBS 依存,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MAX_PDBS.html
+oracle-database-spec-sheets,S16,,MEM-001,MEMORY_SIZE（統合メモリ管理）,0,1536 MB 〜 MEMORY_MAX_SIZE,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MEMORY_SIZE.html
+oracle-database-spec-sheets,S16,,MEM-002,MEMORY_SIZE の変更可否,ALTER SYSTEM（増加のみ）,起動時の値未満には下げられない。PDB 不可,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MEMORY_SIZE.html
+oracle-database-spec-sheets,S16,,MEM-003,MEMORY_SIZE 設定時に無視されるパラメータ,SGA_TARGET／PGA_AGGREGATE_LIMIT／MEMORY_MAX_TARGET,MEMORY_TARGET は 0 にする（非 0 は警告）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MEMORY_SIZE.html
+oracle-database-spec-sheets,S16,,NEW-002,MEMORY_SIZE／MEMORY_MAX_SIZE（RU 23.4）,0,統合メモリ管理。MEM 区分参照,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MEMORY_SIZE.html
+oracle-database-spec-sheets,S16,,FTR-030,統合メモリ管理（Unified Memory）,26ai で追加,MEMORY_SIZE,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MEMORY_SIZE.html
+oracle-database-spec-sheets,S17,,MEM-004,MEMORY_TARGET,0,152 MB 〜 MEMORY_MAX_TARGET,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MEMORY_TARGET.html
+oracle-database-spec-sheets,S17,,MEM-005,MEMORY_TARGET の Linux 運用,明示設定は非推奨,HugePages 併用不可、USE_LARGE_PAGES=ONLY で起動失敗の恐れ,要確認,HugePages,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MEMORY_TARGET.html
+oracle-database-spec-sheets,S18,,SEC-001,AUDIT_TRAIL,none,"none／os／db[,extended]／xml[,extended]。非推奨（従来型監査用）",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/AUDIT_TRAIL.html
+oracle-database-spec-sheets,S19,,DTY-001,VARCHAR2,"4,000 バイト","MAX_STRING_SIZE=EXTENDED で 32,767 バイト",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S19,,DTY-002,NVARCHAR2,"4,000 バイト","EXTENDED で 32,767 バイト",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S19,,DTY-003,CHAR／NCHAR,"2,000 バイト",—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S19,,DTY-004,RAW,"2,000 バイト","EXTENDED で 32,767 バイト",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S19,,DTY-005,NUMBER の精度,38 桁,値域 ±9.99…×10^125,要確認,9.99,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S19,,DTY-006,BLOB／CLOB／NCLOB,(4 GB − 1) × DB_BLOCK_SIZE,8 TB 〜 128 TB,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S19,,DTY-007,BFILE,2^64 バイトまたは OS 上限,ファイル名 255 文字、ディレクトリ名 128 バイト,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S19,,DTY-008,BFILE の同時オープン数,SESSION_MAX_OPEN_FILES に依存,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S19,,DTY-009,LONG,2 GB − 1,非推奨。LOB へ移行,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S19,,DTY-010,JSON,32 MB,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S19,,DTY-011,リテラルの最大サイズ,"4,000 文字",—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S19,,MSS-012,文字列型,"SQL Server：varchar 8,000／varchar(max) 2 GB","Oracle：VARCHAR2 4,000（EXTENDED 32,767）／CLOB 8 TB〜",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S19,,MSS-013,数値精度,SQL Server：decimal 38 桁,Oracle：NUMBER 38 桁,要確認,decimal,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/datatype-limits.html
+oracle-database-spec-sheets,S20,,SEC-014,FIPS 140-3 モードでの 3DES,廃止,AES へ移行、19.22 以前のウォレットは変換,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/rnrdm/deprecated-desupported-features.html
+oracle-database-spec-sheets,S20,,DEP-011,3DES（FIPS 140-3 モード）,廃止,AES へ。19.22 以前のウォレットは変換,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/rnrdm/deprecated-desupported-features.html
+oracle-database-spec-sheets,S20,,DEP-021,DBMS_AUDIT_MGMT.FLUSH_UNIFIED_AUDIT_TRAIL,26ai で廃止,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/rnrdm/deprecated-desupported-features.html
+oracle-database-spec-sheets,S20,,DEP-022,AUDIT_TRAIL_WRITE モード,26ai で廃止,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/rnrdm/deprecated-desupported-features.html
+oracle-database-spec-sheets,S21,,OPT-020,PLSQL_FUNCTION_DYNAMIC_STATS,本書では既定値未採取,RU 23.8 で追加,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,SEC-007,UNIFIED_AUDIT_TRAIL_EXCLUDE_COLUMNS,RU 23.6 で追加,機微データの監査証跡格納を抑止,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,SEC-024,多要素認証（26ai）,OCI IAM／Cisco Duo／メール等,関連パラメータ MFA_*（RU 23.9）,要確認,OCI / Cisco,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-001,MAX_COLUMNS（RU 23.4）,STANDARD,"STANDARD＝1,000 列／EXTENDED＝4,096 列",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-002,MEMORY_SIZE／MEMORY_MAX_SIZE（RU 23.4）,0,統合メモリ管理。MEM 区分参照,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-004,HYBRID_READ_ONLY（RU 23.4）,本書では既定値未採取,PDB のハイブリッド読み取り専用モード,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-005,INMEMORY_OPTIMIZED_DATE（RU 23.4）,本書では既定値未採取,In-Memory の日付最適化,要確認,In-Memory,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-006,JSON_BEHAVIOR／JSON_EXPRESSION_CHECK（RU 23.4）,本書では既定値未採取,SQL/JSON の実行時挙動制御,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-007,MEMOPTIMIZE_WRITES／MEMOPTIMIZE_WRITE_AREA_SIZE（RU 23.4）,本書では既定値未採取,Fast Ingest 構成,要確認,Ingest,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-016,IDENTITY_PROVIDER_TYPE／IDENTITY_PROVIDER_CONFIG（RU 23.4）,本書では既定値未採取,外部 ID プロバイダ連携,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-017,UNIFIED_AUDIT_TRAIL_EXCLUDE_COLUMNS（RU 23.6）,本書では既定値未採取,監査証跡から除外する列,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-018,PLSQL_FUNCTION_DYNAMIC_STATS（RU 23.8）,本書では既定値未採取,PL/SQL 関数の動的統計,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-019,ALERT_LOG_MAX_SIZE／DEBUG_LOG_MAX_SIZE（RU 23.9）,本書では既定値未採取,アラートログ・デバッグログの最大サイズ,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-020,MFA_DUO_API_HOST ほか MFA_*（RU 23.9）,本書では既定値未採取,Cisco Duo／OCI IAM／SMTP 設定,要確認,Cisco / OCI,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-021,CALENDAR_FISCAL_YEAR_START（RU 23.26.1）,本書では既定値未採取,会計年度の開始指定,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-022,SAGA_MSG_FRAMEWORK（RU 23.26.1）,本書では既定値未採取,Saga 基盤のキューイング方式,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-023,STANDBY_PARSE_LIMIT_SECONDS（RU 23.26.1）,本書では既定値未採取,スタンバイでの解析時間上限,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-024,IDENTITY_PROVIDER_OAUTH_CONFIG（RU 23.26.2）,本書では既定値未採取,OCI IAM の OAuth 2.0 構成,要確認,2.0 / OCI,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-025,ROW_MOVEMENT_DEFAULT（RU 23.26.2）,本書では既定値未採取,行移動の既定挙動を上書き,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-026,DATALAKE_ACCELERATOR_CONFIG（RU 23.26.3）,本書では既定値未採取,Data Lake Accelerator 構成,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-027,LOG_REDO_PRIORITIZATION（RU 23.26.3）,本書では既定値未採取,ログバッファ空き容量に基づく REDO 優先制御,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-028,PDB_TDE_KEY_TRANSPORT_ON_REKEY（RU 23.26.3）,本書では既定値未採取,再鍵時の TDE キー転送制御（Data Guard）,要確認,Guard,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,NEW-029,REDO_GENERATION_KBPS_MAX（RU 23.26.3）,本書では既定値未採取,REDO 生成レートの上限,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S21,,FTR-037,Apache Iceberg／データレイク連携,26ai で追加,DATALAKE_ACCELERATOR_CONFIG（RU 23.26.3）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/changes-this-release-oracle-database-reference.html
+oracle-database-spec-sheets,S22,,STO-023,AI Vector Search 利用の COMPATIBLE,23.4.0 以上,26ai の新ベクトル機能は 23.6.0 以上,要確認,23.4.0 / 23.6.0,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-001,VECTOR 型の構文,"VECTOR[(次元数, 要素形式, 格納形式)]",すべて省略可（任意次元・任意形式）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-002,要素形式,FLOAT32（既定）,INT8／FLOAT32／FLOAT64／BINARY,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-003,格納形式,DENSE（既定）,DENSE／SPARSE,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-004,次元数（非 BINARY）,—,"1 〜 65,535",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-005,次元数（BINARY）,—,"8 〜 65,528（8 の倍数）",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-006,次元数違反時のエラー,ORA-51801／ORA-51813,後者は BINARY が 8 の倍数でない場合,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-007,VECTOR の内部格納,SecureFile BLOB,DENSE サイズ＝件数×次元×要素バイト数,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-008,一般的な埋め込みベクトルのサイズ,1.5 KB 〜 12 KB,モデル依存,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-009,VECTOR が使用できない箇所,PK／FK／UNIQUE／CHECK、ORDER BY／GROUP BY／COUNT DISTINCT／比較演算子,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-010,VECTOR 非対応の表種別,IOT／クラスタ表／グローバル一時表／パーティションキー,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-011,SPARSE ベクトルの索引制限,IVF 索引は使用不可,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-012,次元値の NULL,不可（ベクトル全体の NULL は可）,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-018,距離メトリック,ユークリッド／二乗ユークリッド／コサイン／内積／マンハッタン／ハミング／ジャカード,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-019,検索構文,FETCH EXACT FIRST n ROWS ONLY／FETCH APPROXIMATE FIRST n ROWS ONLY WITH TARGET ACCURACY x,—,要確認,FETCH / EXACT / FIRST / ROWS / APPROXIMATE / TARGET / ACCURACY,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,VEC-020,埋め込み生成,In-Database ONNX または外部生成,26ai で ONNX モデルが DB オブジェクト化,要確認,In-Database / ONNX,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S22,,FTR-001,AI Vector Search（VECTOR 型・索引）,利用可,COMPATIBLE 23.4.0 以上（新機能は 23.6.0 以上）,要確認,23.4.0 / 23.6.0 / COMPATIBLE,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/create-tables-using-vector-data-type.html
+oracle-database-spec-sheets,S23,,EDN-019,Autonomous のベクトルメモリ,自動伸縮（明示設定不可）,SGA の 70% まで,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/size-vector-pool.html
+oracle-database-spec-sheets,S23,,VEC-013,HNSW 索引のメモリ所要量,1.3 × 件数 × 次元数 × 要素バイト数,例：100 万件×768 次元×FLOAT32 ≒ 約 4 GB,要確認,100 / 768,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/size-vector-pool.html
+oracle-database-spec-sheets,S23,,VEC-014,PDB の VECTOR_MEMORY_SIZE 上限,PDB の SGA_TARGET の 70%,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/size-vector-pool.html
+oracle-database-spec-sheets,S23,,VEC-015,ベクトルプール不足時の挙動,IVF セントロイドはラージプールへ退避／HNSW は索引作成失敗,VECTOR_MEMORY_SIZE=1 かつ sga_target>0 で自動拡張,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/size-vector-pool.html
+oracle-database-spec-sheets,S23,,VEC-016,ベクトルプールの確認ビュー,V$VECTOR_MEMORY_POOL,最初の HNSW 索引作成まで 0,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/size-vector-pool.html
+oracle-database-spec-sheets,S23,,VEC-017,ベクトル索引の種類,HNSW（メモリ）／IVF（ディスク）／Hybrid Vector Index,26ai でローカル HNSW・スカラー量子化・RAC 分散に対応,要確認,Hybrid,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/size-vector-pool.html
+oracle-database-spec-sheets,S24,,STO-024,MAX_STRING_SIZE,STANDARD,STANDARD／EXTENDED。EXTENDED から戻せない,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MAX_STRING_SIZE.html
+oracle-database-spec-sheets,S24,,STO-025,MAX_STRING_SIZE 変更の前提,COMPATIBLE 12.0.0.0 以上,UPGRADE モードで utl32k.sql、その後 utlrp.sql,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MAX_STRING_SIZE.html
+oracle-database-spec-sheets,S24,,STO-026,MAX_STRING_SIZE 変更の副作用,ビュー無効化、関数索引が ORA-01450 で使用不能になる場合あり,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/MAX_STRING_SIZE.html
+oracle-database-spec-sheets,S25,,STO-020,COMPATIBLE,リリース依存（例 23.6.0）,19.0.0 〜 現行リリース。引き上げのみ,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/COMPATIBLE.html
+oracle-database-spec-sheets,S25,,STO-021,COMPATIBLE の動的変更,RU 23.9 以降で可能,ALTER DATABASE SET DOWNGRADE COMPATIBILITY TO '...'。RU 23.8 以前は不可,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/COMPATIBLE.html
+oracle-database-spec-sheets,S25,,STO-022,COMPATIBLE の RAC／Data Guard 制約,全インスタンス・プライマリとスタンバイで同一,PDB 変更不可,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/COMPATIBLE.html
+oracle-database-spec-sheets,S26,,MEM-027,MEMOPTIMIZE_POOL_SIZE,本書では未採取,バッファ 75%＋ハッシュ索引 25% の構成,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/memory-architecture.html
+oracle-database-spec-sheets,S26,,MEM-028,SGA の主要構成要素,バッファキャッシュ／共有プール／REDO ログバッファ／ラージプール／Java プール／固定 SGA,任意：In-Memory 領域、ベクトルプール、Memoptimize プール,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/memory-architecture.html
+oracle-database-spec-sheets,S26,,MEM-029,共有プールの予約プール閾値,5 KB 超の連続確保,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/memory-architecture.html
+oracle-database-spec-sheets,S26,,MEM-030,UGA の配置,専用サーバ：PGA 内／共有サーバ：SGA（ラージプール等）,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/memory-architecture.html
+oracle-database-spec-sheets,S26,,MEM-031,バッファの状態,未使用／クリーン／ダーティ,LRU（12c 以降は温度ベースも併用）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/memory-architecture.html
+oracle-database-spec-sheets,S27,,PRC-015,必須バックグラウンドプロセス,PMON／CLMN／PMAN／LREG／SMON／DBW／LGWR／CKPT／MMON／MMNL／RECO／VKTM／DIAG／PSP0／GEN0／NMON,読み取り専用インスタンスでは一部無効,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/process-architecture.html
+oracle-database-spec-sheets,S27,,PRC-016,NMON（Network Monitor）,26ai の新規プロセス,ヘルススコア 0〜100 を算出,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/process-architecture.html
+oracle-database-spec-sheets,S27,,PRC-017,任意バックグラウンドプロセス,ARCn／CJQ0／Jnnn／FBDA／SMCO／Wnnn／Innn／Pnnn,—,要確認,Pnnn,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/process-architecture.html
+oracle-database-spec-sheets,S27,,PRC-018,DBW プロセスの命名範囲,DBW0〜DBW9、DBWa〜DBWz、BW36〜BW99,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/process-architecture.html
+oracle-database-spec-sheets,S27,,PRC-019,LGWR の書き出し契機,コミット時／ログ切替時／3 秒ごと／1 MB 蓄積時,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/process-architecture.html
+oracle-database-spec-sheets,S27,,FTR-031,Network Monitor（NMON）,26ai で追加,ヘルススコア算出,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/process-architecture.html
+oracle-database-spec-sheets,S28,,EDN-012,SQL Firewall,26ai で本体同梱,従来は Database Vault 等が前提,要確認,Vault,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlfw/sql-firewall-overview.html
+oracle-database-spec-sheets,S28,,SEC-018,SQL Firewall の適用単位,データベースアカウント単位,許可 SQL＋信頼された接続コンテキスト,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlfw/sql-firewall-overview.html
+oracle-database-spec-sheets,S28,,SEC-019,SQL Firewall の適用モード,観測＋ログ／ブロック＋ログ,DBMS_SQL_FIREWALL.ENABLE_ALLOW_LIST の block 引数,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlfw/sql-firewall-overview.html
+oracle-database-spec-sheets,S28,,FTR-026,SQL Firewall 同梱,26ai で追加,本体機能として提供,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlfw/sql-firewall-overview.html
+oracle-database-spec-sheets,S29,,STO-010,RETENTION GUARANTEE,既定は無効,UNDO 表領域単位で設定,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/data-concurrency-and-consistency.html
+oracle-database-spec-sheets,S29,,MSS-017,既定の分離レベル,SQL Server：READ COMMITTED（既定はロック方式）,Oracle：READ COMMITTED（常に MVCC）,要確認,MVCC,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/data-concurrency-and-consistency.html
+oracle-database-spec-sheets,S29,,MSS-018,READ UNCOMMITTED／REPEATABLE READ,SQL Server：あり,Oracle：なし,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/data-concurrency-and-consistency.html
+oracle-database-spec-sheets,S29,,MSS-019,ロックエスカレーション,SQL Server：あり,Oracle：なし,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/data-concurrency-and-consistency.html
+oracle-database-spec-sheets,S29,,MSS-020,デッドロック時の巻き戻し範囲,SQL Server：トランザクション全体,Oracle：該当文のみ（ORA-00060）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/data-concurrency-and-consistency.html
+oracle-database-spec-sheets,S29,,MSS-021,行バージョンの格納先,SQL Server：tempdb のバージョンストア,Oracle：UNDO 表領域,要確認,tempdb,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/data-concurrency-and-consistency.html
+oracle-database-spec-sheets,S30,,SEC-002,従来型監査の状態（26ai）,廃止（新規作成・変更不可）,既存ポリシーは動作し削除のみ可,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/introduction-to-auditing.html
+oracle-database-spec-sheets,S30,,SEC-003,統合監査の格納先,AUDSYS.AUD$UNIFIED（既定表領域 SYSAUX）,参照は UNIFIED_AUDIT_TRAIL ビュー,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/introduction-to-auditing.html
+oracle-database-spec-sheets,S30,,SEC-004,DB 書き込み不可時の監査出力先,$ORACLE_BASE/audit/$ORACLE_SID/*.BIN,ビューからも参照可能,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/introduction-to-auditing.html
+oracle-database-spec-sheets,S30,,SEC-005,既定で有効な監査ポリシー,ORA_SECURECONFIG（12.2 以降の新規 DB）／ORA_LOGIN_LOGOUT（26ai 以降）,11g からのアップグレードでは手動有効化が必要,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/introduction-to-auditing.html
+oracle-database-spec-sheets,S30,,SEC-006,監査ロール,AUDIT_ADMIN／AUDIT_VIEWER,職務分離の基本,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/introduction-to-auditing.html
+oracle-database-spec-sheets,S30,,AUD-005,統合監査のオーバーヘッド目安,数百イベント/秒で CPU 約 1%,36 万件/時で 1 桁%、180 万件/時でも 1 桁%,要確認,180,https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/introduction-to-auditing.html
+oracle-database-spec-sheets,S30,,AUD-006,監査ポリシーの絞り込み,ONLY TOPLEVEL、条件付きポリシー,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/introduction-to-auditing.html
+oracle-database-spec-sheets,S30,,AUD-007,監査証跡のパージ,DBMS_AUDIT_MGMT.SET_AUDIT_TRAIL_PROPERTY（パージジョブ）,格納先変更は SET_AUDIT_TRAIL_LOCATION,要確認,DBMS_AUDIT_MGMT.SET_AUDIT_TRAIL_PROPERTY,https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/introduction-to-auditing.html
+oracle-database-spec-sheets,S30,,AUD-008,従来型監査からの移行支援,MOS ノート 2909718.1 の構文コンバータ,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/dbseg/introduction-to-auditing.html
+oracle-database-spec-sheets,S31,,SEC-016,パスワード最大長,"1,024 バイト（26ai）",従来は 30 バイト,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/security.html
+oracle-database-spec-sheets,S31,,SEC-024,多要素認証（26ai）,OCI IAM／Cisco Duo／メール等,関連パラメータ MFA_*（RU 23.9）,要確認,OCI / Cisco,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/security.html
+oracle-database-spec-sheets,S31,,FTR-029,多要素認証（MFA）,26ai で追加,OCI IAM／Cisco Duo 等,要確認,OCI / IAM / Cisco / Duo,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/security.html
+oracle-database-spec-sheets,S33,,STO-028,セグメント領域管理,ASSM（自動）が既定,ASSM では PCTUSED／FREELISTS は未使用,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/logical-storage-structures.html
+oracle-database-spec-sheets,S33,,STO-029,ローカル管理表領域の既定エクステント,自動割当（UNIFORM 指定時は既定 1 MB）,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/logical-storage-structures.html
+oracle-database-spec-sheets,S33,,STO-030,データブロックの固定オーバーヘッド,約 84〜107 バイト,ITL エントリは 1 トランザクションあたり約 23 バイト,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/logical-storage-structures.html
+oracle-database-spec-sheets,S33,,STO-032,TEMP_UNDO_ENABLED,本書では既定値未採取,一時表の UNDO を一時表領域に配置,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/logical-storage-structures.html
+oracle-database-spec-sheets,S33,,MSS-004,行サイズ,"SQL Server：8,060 バイト",Oracle：ブロック依存（超過時は行連鎖）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/logical-storage-structures.html
+oracle-database-spec-sheets,S34,,PRC-023,読み取り専用インスタンス,INSTANCE_MODE=READ_ONLY,既定は READ_WRITE,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/oracle-database-instance.html
+oracle-database-spec-sheets,S34,,STO-012,増分チェックポイントの確認間隔,DBW が最低 3 秒ごと,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/oracle-database-instance.html
+oracle-database-spec-sheets,S34,,AUD-009,診断情報の格納先,ADR（ADR_BASE/diag/rdbms/DB_NAME/SID）,アラートログ／attention log／DDL log／トレース,要確認,ADR_BASE,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/oracle-database-instance.html
+oracle-database-spec-sheets,S34,,AUD-010,トレースファイルのセグメント上限,最大 5 セグメント,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/oracle-database-instance.html
+oracle-database-spec-sheets,S34,,BKP-016,クラッシュリカバリの実行主体,SMON（自動）,ロールフォワード→ロールバックの 2 フェーズ,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/oracle-database-instance.html
+oracle-database-spec-sheets,S34,,BKP-017,インスタンスリカバリが不要な停止,SHUTDOWN NORMAL／TRANSACTIONAL／IMMEDIATE,ABORT 後は必要,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/cncpt/oracle-database-instance.html
+oracle-database-spec-sheets,S35,,LIC-014,RMAN ディスクバックアップ暗号化,Advanced Security が必要,テープ（OSB／SBT）は不要,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,DEP-005,Data Recovery Advisor,26ai で廃止,LIST/ADVISE/REPAIR/CHANGE FAILURE が使用不可。代替なし,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-001,バックアップツール,RMAN（rman target /）,バックアップセット／イメージコピー,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-002,増分バックアップのレベル,レベル 0／1,累積・差分。ブロック変更トラッキングで高速化,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-003,RMAN リポジトリ,制御ファイル（既定）,リカバリカタログ（別 DB のスキーマ）も選択可,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-004,保存方針の設定,CONFIGURE RETENTION POLICY,アーカイバルバックアップは対象外にできる,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-005,破損ブロックの記録先,V$DATABASE_BLOCK_CORRUPTION,VALIDATE／BACKUP VALIDATE で検出,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-006,ブロック単位の復旧,RECOVER BLOCK,ファイルをオフラインにせず修復,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-007,フラッシュバックログの既定配置,高速リカバリ領域（FRA）,26ai では FRA 外の高速ディスクに配置可能,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-008,フラッシュバックログの既定有効性,無効（既定では取得しない）,Flashback Database 使用時に有効化,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-009,論理フラッシュバック機能,Query／Version Query／Transaction Query／Table／Drop,RMAN のリストアを伴わない,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-010,保証付き復元ポイント,Guaranteed Restore Point,指定時点への巻き戻しを保証,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-011,Data Recovery Advisor,26ai で廃止,代替機能なし,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-012,論理バックアップ,Data Pump（expdp／impdp）,物理バックアップの代替にはならない,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-014,ディスクバックアップの暗号化要件,Advanced Security,テープ（OSB／SBT）は不要,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S35,,BKP-018,ZDLRA 用 SBT ライブラリ（26ai）,oracle.zdlra エイリアス／libra.so／orara.dll,バージョン別ライブラリに対応,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/bradv/introduction-backup-recovery.html
+oracle-database-spec-sheets,S36,,PDB-011,PDB の自動オープン,保存状態（SAVE STATE）の設定が必要,PDB 単位 Data Guard 構成では非サポート,要確認,SAVE,https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/introduction-to-oracle-data-guard-concepts.html
+oracle-database-spec-sheets,S36,,HAV-001,Data Guard のスタンバイ最大数,30,1 構成あたり。プライマリは 1,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/introduction-to-oracle-data-guard-concepts.html
+oracle-database-spec-sheets,S36,,HAV-002,スタンバイの種類,物理／論理／スナップショット,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/introduction-to-oracle-data-guard-concepts.html
+oracle-database-spec-sheets,S36,,HAV-003,REDO 転送モード,SYNC／ASYNC／FASTSYNC,—,要確認,FASTSYNC,https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/introduction-to-oracle-data-guard-concepts.html
+oracle-database-spec-sheets,S36,,HAV-004,保護モード,最大保護／最大可用性／最大パフォーマンス（既定）,最大保護はスタンバイ書き込み不可時にプライマリを停止,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/introduction-to-oracle-data-guard-concepts.html
+oracle-database-spec-sheets,S36,,HAV-005,自動フェイルオーバー,Fast-Start Failover（Broker 必須）,DGMGRL／OEM で管理,要確認,OEM,https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/introduction-to-oracle-data-guard-concepts.html
+oracle-database-spec-sheets,S36,,HAV-006,Active Data Guard の機能,読み取り、DML リダイレクト、Far Sync、自動ブロック修復,有償オプション,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sbydb/introduction-to-oracle-data-guard-concepts.html
+oracle-database-spec-sheets,S37,,HAV-007,RAC のインターコネクト,専用プライベートネットワーク（UDP 既定、RDS も可）,クロスケーブルは非サポート,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/racad/introduction-to-oracle-rac.html
+oracle-database-spec-sheets,S37,,HAV-008,SCAN の IP 数,3（ラウンドロビン DNS）,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/racad/introduction-to-oracle-rac.html
+oracle-database-spec-sheets,S37,,HAV-009,RAC インスタンスごとの必須要素,REDO スレッド／UNDO 表領域,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/racad/introduction-to-oracle-rac.html
+oracle-database-spec-sheets,S37,,HAV-010,Grid Infrastructure のバージョン要件,クラスタ内の最上位 DB バージョン以上,19c と 26ai 混在なら GI は 26ai,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/racad/introduction-to-oracle-rac.html
+oracle-database-spec-sheets,S37,,HAV-011,RAC の既定サービス,DB_NAME.DB_DOMAIN,業務利用は非推奨（保守用）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/racad/introduction-to-oracle-rac.html
+oracle-database-spec-sheets,S37,,HAV-012,26ai で廃止された RAC 機能,Policy-managed 配置／ベンダークラスタウェア／QoS Management,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/racad/introduction-to-oracle-rac.html
+oracle-database-spec-sheets,S37,,MSS-025,クラスタ構成,SQL Server：FCI（待機系は非アクティブ）,Oracle：RAC（全ノードアクティブ、有償オプション）,要確認,FCI,https://docs.oracle.com/en/database/oracle/oracle-database/26/racad/introduction-to-oracle-rac.html
+oracle-database-spec-sheets,S38,,OPT-002,OPTIMIZER_ADAPTIVE_PLANS,TRUE,TRUE／FALSE,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/tgsql/query-optimizer-concepts.html
+oracle-database-spec-sheets,S38,,OPT-003,OPTIMIZER_ADAPTIVE_STATISTICS,FALSE,TRUE／FALSE,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/tgsql/query-optimizer-concepts.html
+oracle-database-spec-sheets,S38,,OPT-004,OPTIMIZER_ADAPTIVE_REPORTING_ONLY,FALSE,TRUE で報告のみ,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/tgsql/query-optimizer-concepts.html
+oracle-database-spec-sheets,S38,,OPT-005,適応計画の有効条件,OPTIMIZER_FEATURES_ENABLE ≥ 12.1.0.1,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/tgsql/query-optimizer-concepts.html
+oracle-database-spec-sheets,S38,,OPT-015,SQL Quarantine の制御,OPTIMIZER_CAPTURE_SQL_QUARANTINE／OPTIMIZER_USE_SQL_QUARANTINE,Exadata 限定機能,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/tgsql/query-optimizer-concepts.html
+oracle-database-spec-sheets,S38,,OPT-016,Expression Statistics Store の永続化間隔,15 分,DBMS_STATS.FLUSH_DATABASE_MONITORING_INFO で即時化,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/tgsql/query-optimizer-concepts.html
+oracle-database-spec-sheets,S38,,OPT-017,近似問い合わせの精度目安,97% 超（信頼度 95%）,APPROX_COUNT_DISTINCT 等,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/tgsql/query-optimizer-concepts.html
+oracle-database-spec-sheets,S38,,OPT-018,近似化の自動適用パラメータ,APPROX_FOR_AGGREGATION／APPROX_FOR_COUNT_DISTINCT／APPROX_FOR_PERCENTILE,既定は無効,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/tgsql/query-optimizer-concepts.html
+oracle-database-spec-sheets,S39,,MEM-006,SGA_TARGET,0（自動調整は IMMEDIATE モードのみ許可）,64 MB 〜 SGA_MAX_SIZE,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SGA_TARGET.html
+oracle-database-spec-sheets,S39,,MEM-007,SGA_TARGET の PDB 制約,CDB 値以下,PDB の DB_CACHE_SIZE／SHARED_POOL_SIZE／SGA_MIN_SIZE の 2 倍以上,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SGA_TARGET.html
+oracle-database-spec-sheets,S39,,MEM-008,SGA_TARGET が自動調整する領域,バッファキャッシュ／共有プール／ラージプール／Java プール／Streams プール／データ転送キャッシュ,ログバッファ・固定 SGA・他ブロックサイズのキャッシュは対象外,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SGA_TARGET.html
+oracle-database-spec-sheets,S40,,MEM-009,PGA_AGGREGATE_TARGET,10 MB または SGA の 20% の大きい方,10 MB 〜 4096 GB − 1,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PGA_AGGREGATE_TARGET.html
+oracle-database-spec-sheets,S40,,MEM-010,PGA_AGGREGATE_TARGET＝0 の効果,WORKAREA_SIZE_POLICY=MANUAL,非 0 なら AUTO,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PGA_AGGREGATE_TARGET.html
+oracle-database-spec-sheets,S40,,MEM-014,PDB の PGA_AGGREGATE_TARGET 制約,CDB 値以下,CDB／PDB の PGA_AGGREGATE_LIMIT の 50% 以下,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PGA_AGGREGATE_TARGET.html
+oracle-database-spec-sheets,S41,,MEM-011,PGA_AGGREGATE_LIMIT（既定式）,PGA_AGGREGATE_TARGET の 200%,MEMORY_TARGET 設定時は MEMORY_MAX_TARGET、PAT=0 明示時は物理メモリの 90%−SGA,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PGA_AGGREGATE_LIMIT.html
+oracle-database-spec-sheets,S41,,MEM-012,PGA_AGGREGATE_LIMIT の下限,2 GB／3 MB×PROCESSES／RAC は 5 MB×PROCESSES の最大値,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PGA_AGGREGATE_LIMIT.html
+oracle-database-spec-sheets,S41,,MEM-013,PGA 上限超過時の動作,チューニング不能メモリ最大のセッションのコールを終了 → 収まらなければセッション終了,SYS・バックグラウンドは除外（トレース出力）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PGA_AGGREGATE_LIMIT.html
+oracle-database-spec-sheets,S42,,PRC-001,PROCESSES,導出値（コア数に依存、アラートログに記録）,80 〜 OS 依存。静的（再起動要）,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PROCESSES.html
+oracle-database-spec-sheets,S43,,PRC-002,SESSIONS,(1.5 × PROCESSES) + 22,"1 〜 262,143（2^18−1）",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SESSIONS.html
+oracle-database-spec-sheets,S43,,PRC-003,SESSIONS の PDB 超過時エラー,ORA-00018,PDB 値は CDB 値以下,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SESSIONS.html
+oracle-database-spec-sheets,S43,,PRC-004,共有サーバ時の SESSIONS 目安,接続総数 × 1.1,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SESSIONS.html
+oracle-database-spec-sheets,S43,,PRC-005,TRANSACTIONS,SESSIONS から導出,本書では既定式未採取,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SESSIONS.html
+oracle-database-spec-sheets,S43,,MSS-011,ユーザー接続数,"SQL Server：32,767","Oracle：SESSIONS 最大 262,143",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SESSIONS.html
+oracle-database-spec-sheets,S44,,STO-001,DB_BLOCK_SIZE,"8,192 バイト","2,048 〜 32,768（OS 依存）。DB 作成後変更不可",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_SIZE.html
+oracle-database-spec-sheets,S44,,STO-002,DB_BLOCK_SIZE の RAC 制約,全インスタンスで同一,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_SIZE.html
+oracle-database-spec-sheets,S44,,MSS-005,ページ／ブロックサイズ,SQL Server：8 KB 固定,Oracle：既定 8 KB（2K〜32K で作成時決定）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_SIZE.html
+oracle-database-spec-sheets,S45,,PRC-006,OPEN_CURSORS,50,"0 〜 65,535",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/OPEN_CURSORS.html
+oracle-database-spec-sheets,S46,,STO-006,UNDO_MANAGEMENT,AUTO,AUTO／MANUAL。CDB では AUTO 必須。静的,要確認,MANUAL,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/UNDO_RETENTION.html
+oracle-database-spec-sheets,S46,,STO-007,UNDO_RETENTION,900 秒,0 〜 2^31−1,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/UNDO_RETENTION.html
+oracle-database-spec-sheets,S46,,STO-008,実効 UNDO 保持時間の確認,V$UNDOSTAT.TUNED_UNDORETENTION,自動チューニングされる,要確認,UNDOSTAT.TUNED_UNDORETENTION,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/UNDO_RETENTION.html
+oracle-database-spec-sheets,S46,,STO-009,PDB の UNDO_RETENTION 継承,19.9 以降、CDB 値を継承しない,PDB ごとに明示設定が必要,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/UNDO_RETENTION.html
+oracle-database-spec-sheets,S47,,STO-003,DB_FILES,200,最小＝既存データファイルの最大絶対ファイル番号、最大は OS 依存。動的変更不可,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_FILES.html
+oracle-database-spec-sheets,S47,,STO-004,DB_RECOVERY_FILE_DEST_SIZE,0,ALTER SYSTEM ... SID='*'。PDB 変更不可,要確認,ALTER / SID,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_FILES.html
+oracle-database-spec-sheets,S47,,STO-005,FRA サイズ見積の余裕,+10%,ブロック 0・OS ヘッダは計算に含まれない,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_FILES.html
+oracle-database-spec-sheets,S48,,OPT-001,OPTIMIZER_MODE,ALL_ROWS,ALL_ROWS／FIRST_ROWS／FIRST_ROWS_1|10|100|1000,要確認,FIRST_ROWS_1,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/OPTIMIZER_MODE.html
+oracle-database-spec-sheets,S49,,STO-013,DB_BLOCK_CHECKSUM,TYPICAL,OFF|FALSE／TYPICAL|TRUE／FULL。PDB 変更不可,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKSUM.html
+oracle-database-spec-sheets,S49,,STO-014,DB_BLOCK_CHECKSUM のオーバーヘッド,TYPICAL 1〜2%／FULL 4〜5%,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKSUM.html
+oracle-database-spec-sheets,S50,,EDN-016,Database In-Memory Base Level,16 GB まで,INMEMORY_FORCE=BASE_LEVEL。RAC はインスタンスあたり 16GB,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/INMEMORY_SIZE.html
+oracle-database-spec-sheets,S50,,MEM-022,INMEMORY_SIZE,0（IM 列ストア無効）,0 〜 SGA の空き。100 MB 未満は「拡張可能・未割当」,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/INMEMORY_SIZE.html
+oracle-database-spec-sheets,S50,,MEM-023,INMEMORY_SIZE の変更,ALTER SYSTEM（起動時の値以上）,有効化には再起動が必要,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/INMEMORY_SIZE.html
+oracle-database-spec-sheets,S50,,MEM-024,In-Memory 自動サイズ調整の条件（26ai）,SGA_TARGET>0／INMEMORY_AUTOMATIC_LEVEL=MEDIUM|HIGH／VECTOR_MEMORY_SIZE=0,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/INMEMORY_SIZE.html
+oracle-database-spec-sheets,S51,,MEM-025,VECTOR_MEMORY_SIZE,0,0 〜 SGA サイズの 70%,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/VECTOR_MEMORY_SIZE.html
+oracle-database-spec-sheets,S51,,MEM-026,VECTOR_MEMORY_SIZE の RAC 挙動,インスタンスごとに異なる値を設定可能,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/VECTOR_MEMORY_SIZE.html
+oracle-database-spec-sheets,S51,,NEW-003,VECTOR_MEMORY_SIZE（RU 23.4）,0,SGA の 70% まで,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/VECTOR_MEMORY_SIZE.html
+oracle-database-spec-sheets,S52,,SEC-008,WALLET_ROOT,既定値なし,正規化パス 255 文字以内。静的。RAC は全インスタンス同一,要確認,255,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/TABLESPACE_ENCRYPTION.html
+oracle-database-spec-sheets,S52,,SEC-009,TDE_CONFIGURATION,—,WALLET_ROOT 設定が前提,要確認,WALLET_ROOT,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/TABLESPACE_ENCRYPTION.html
+oracle-database-spec-sheets,S52,,SEC-011,TABLESPACE_ENCRYPTION,クラウド AUTO_ENABLE／オンプレ MANUAL_ENABLE,AUTO_ENABLE／MANUAL_ENABLE／DECRYPT_ONLY。静的,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/TABLESPACE_ENCRYPTION.html
+oracle-database-spec-sheets,S52,,SEC-012,ENCRYPT_NEW_TABLESPACES,非推奨,TABLESPACE_ENCRYPTION が優先,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/TABLESPACE_ENCRYPTION.html
+oracle-database-spec-sheets,S52,,NEW-014,TABLESPACE_ENCRYPTION（RU 23.4）,クラウド AUTO_ENABLE／オンプレ MANUAL_ENABLE,3 値。静的,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/TABLESPACE_ENCRYPTION.html
+oracle-database-spec-sheets,S53,,NEW-009,PRIORITY_TXNS_MODE（RU 23.4）,ROLLBACK,ROLLBACK／TRACK。RAC は全インスタンス同一,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PRIORITY_TXNS_MODE.html
+oracle-database-spec-sheets,S53,,NEW-010,PRIORITY_TXNS_HIGH_WAIT_TARGET,本書では既定値未採取,HIGH 優先度トランザクションの最大待機目標,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PRIORITY_TXNS_MODE.html
+oracle-database-spec-sheets,S53,,NEW-011,PRIORITY_TXNS_MEDIUM_WAIT_TARGET,本書では既定値未採取,MEDIUM 優先度の最大待機目標,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PRIORITY_TXNS_MODE.html
+oracle-database-spec-sheets,S53,,NEW-012,TXN_PRIORITY,本書では既定値未採取,HIGH／MEDIUM／LOW,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PRIORITY_TXNS_MODE.html
+oracle-database-spec-sheets,S53,,FTR-020,Priority Transactions,26ai で追加,既定 ROLLBACK。TRACK で事前評価,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PRIORITY_TXNS_MODE.html
+oracle-database-spec-sheets,S54,,OPT-019,SQL_TRANSPILER,OFF,ON／OFF,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SQL_TRANSPILER.html
+oracle-database-spec-sheets,S54,,SEC-025,MLE_PROG_LANGUAGES,ALL,ALL／JAVASCRIPT／OFF。上位で OFF にすると下位で有効化不可,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SQL_TRANSPILER.html
+oracle-database-spec-sheets,S54,,NEW-008,MLE_PROG_LANGUAGES（RU 23.4）,ALL,ALL／JAVASCRIPT／OFF,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SQL_TRANSPILER.html
+oracle-database-spec-sheets,S54,,NEW-013,SQL_TRANSPILER（RU 23.4）,OFF,ON／OFF,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SQL_TRANSPILER.html
+oracle-database-spec-sheets,S54,,NEW-015,TRUE_CACHE（RU 23.4）,false,true／false。変更不可、PDB 不可,要確認,false / true,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SQL_TRANSPILER.html
+oracle-database-spec-sheets,S54,,HAV-014,True Cache,TRUE_CACHE=true のインスタンス,読み取り専用。変更不可パラメータ,要確認,TRUE_CACHE / true,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SQL_TRANSPILER.html
+oracle-database-spec-sheets,S54,,FTR-024,True Cache,26ai で追加,読み取り専用キャッシュ DB,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SQL_TRANSPILER.html
+oracle-database-spec-sheets,S54,,FTR-035,MLE（JavaScript）モジュール／SODA API,26ai で追加,MLE_PROG_LANGUAGES で制御,要確認,MLE_PROG_LANGUAGES,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SQL_TRANSPILER.html
+oracle-database-spec-sheets,S55,,OPT-010,PARALLEL_DEGREE_POLICY,MANUAL,MANUAL／LIMITED／AUTO／ADAPTIVE,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_DEGREE_POLICY.html
+oracle-database-spec-sheets,S55,,OPT-014,並列ヒント使用時,パラメータに関係なく自動 DOP 有効,—,要確認,DOP,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_DEGREE_POLICY.html
+oracle-database-spec-sheets,S56,,PRF-001,FAILED_LOGIN_ATTEMPTS（DEFAULT）,10 回,整数または UNLIMITED,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
+oracle-database-spec-sheets,S56,,PRF-002,PASSWORD_LIFE_TIME（DEFAULT）,180 日,"日数または UNLIMITED（最大 24,855 日）",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
+oracle-database-spec-sheets,S56,,PRF-003,PASSWORD_GRACE_TIME（DEFAULT）,7 日,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
+oracle-database-spec-sheets,S56,,PRF-004,PASSWORD_LOCK_TIME（DEFAULT）,1 日,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
+oracle-database-spec-sheets,S56,,PRF-005,PASSWORD_REUSE_TIME（DEFAULT）,UNLIMITED,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
+oracle-database-spec-sheets,S56,,PRF-006,PASSWORD_REUSE_MAX（DEFAULT）,UNLIMITED,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
+oracle-database-spec-sheets,S56,,PRF-007,PASSWORD_VERIFY_FUNCTION（DEFAULT）,NULL（検証なし）,ora12c_verify_function 等を割当可能,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
+oracle-database-spec-sheets,S56,,PRF-008,INACTIVE_ACCOUNT_TIME（DEFAULT）,UNLIMITED,設定時の最小値は 15 日,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
+oracle-database-spec-sheets,S56,,PRF-009,PASSWORD_ROLLOVER_TIME（DEFAULT）,0（無効）,最小 1 時間（1/24）,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
+oracle-database-spec-sheets,S56,,PRF-010,DEFAULT プロファイルのリソース制限,UNLIMITED（初期状態）,SESSIONS_PER_USER／CPU_PER_SESSION／IDLE_TIME／CONNECT_TIME 等,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
+oracle-database-spec-sheets,S56,,PRF-011,時間系パラメータの最大値,"24,855 日",—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
+oracle-database-spec-sheets,S56,,PRF-012,リソース制限の有効化,RESOURCE_LIMIT（12.1 以降は常に有効）,本書では既定値未採取,要確認,12.1,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
+oracle-database-spec-sheets,S57,,AUD-001,AWR スナップショット間隔（既定）,60 分,DBMS_WORKLOAD_REPOSITORY.MODIFY_SNAPSHOT_SETTINGS（分単位）,要確認,DBMS_WORKLOAD_REPOSITORY.MODIFY_SNAPSHOT_SETTINGS,https://docs.oracle.com/en/database/oracle/oracle-database/26/tdppt/managing-awr-snapshots.html
+oracle-database-spec-sheets,S57,,AUD-002,AWR 保持期間（既定）,8 日,同上で変更,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/tdppt/managing-awr-snapshots.html
+oracle-database-spec-sheets,S57,,MSS-023,性能履歴の標準機能,SQL Server：クエリストア（追加費用なし）,Oracle：AWR（Diagnostics Pack が必要）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/tdppt/managing-awr-snapshots.html
+oracle-database-spec-sheets,S58,,REL-002,26ai の内部バージョン,23.26.x,23.26.0（2025-10）〜23.26.3（2026-07）,要確認,23.26.0,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/oracle-ai-database-26ai-release-updates.html
+oracle-database-spec-sheets,S58,,REL-006,RU の提供間隔,四半期（1・4・7・10 月）,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/oracle-ai-database-26ai-release-updates.html
+oracle-database-spec-sheets,S58,,REL-009,RU 23.5／23.6／23.7,2024-07／2024-10／2025-01,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/oracle-ai-database-26ai-release-updates.html
+oracle-database-spec-sheets,S58,,REL-010,RU 23.8／23.9,2025-04／2025-07,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/oracle-ai-database-26ai-release-updates.html
+oracle-database-spec-sheets,S58,,REL-011,RU 23.26.1／23.26.2／23.26.3,2026-01／2026-04／2026-07,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/vecse/oracle-ai-database-26ai-release-updates.html
+oracle-database-spec-sheets,S59,,SEC-019,SQL Firewall の適用モード,観測＋ログ／ブロック＋ログ,DBMS_SQL_FIREWALL.ENABLE_ALLOW_LIST の block 引数,一致,,https://oracle-base.com/articles/23/sql-firewall-23
+oracle-database-spec-sheets,S59,,SEC-020,SQL Firewall の管理ロール,SQL_FIREWALL_ADMIN／SQL_FIREWALL_VIEWER,Data Safe からの集中管理も可能,要確認,Safe,https://oracle-base.com/articles/23/sql-firewall-23
+oracle-database-spec-sheets,S60,,LIC-001,主要メトリック,Processor／Named User Plus,—,本文なし,,https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+oracle-database-spec-sheets,S60,,LIC-002,x86 のコアファクター,0.5,2 コアで 1 Processor ライセンス,本文なし,,https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+oracle-database-spec-sheets,S60,,LIC-003,EE の NUP 最低数,25 NUP／プロセッサ,—,本文なし,,https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+oracle-database-spec-sheets,S60,,LIC-004,SE2 の NUP 最低数,10 NUP／サーバ,—,本文なし,,https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+oracle-database-spec-sheets,S60,,LIC-005,EE 価格（米ドル、2026-08-03 版）,"Processor 47,500 USD",NUP 950 USD,本文なし,,https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+oracle-database-spec-sheets,S60,,LIC-006,SE2 価格（米ドル、同上）,"Processor 17,500 USD",NUP 350 USD,本文なし,,https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+oracle-database-spec-sheets,S60,,LIC-007,日本円価格,本書では未掲載,Oracle 日本の価格表 PDF を参照,本文なし,,https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+oracle-database-spec-sheets,S60,,LIC-015,仮想化（ソフトパーティショニング）,原則として数量根拠に認められない,契約・Oracle 窓口の確認が必要,本文なし,,https://www.oracle.com/a/ocom/docs/corporate/pricing/technology-price-list-070617.pdf
+oracle-database-spec-sheets,S61,,MSS-001,表あたりの列数,"SQL Server：1,024（スパース列セット 30,000）","Oracle：1,000／EXTENDED 4,096",一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-002,索引キーの列数,SQL Server：32,Oracle：32（ビットマップ 30）,一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-003,索引キーのサイズ,"SQL Server：クラスタ化 900／非クラスタ化 1,700 バイト",Oracle：ブロックサイズの約 75%,一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-004,行サイズ,"SQL Server：8,060 バイト",Oracle：ブロック依存（超過時は行連鎖）,一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-005,ページ／ブロックサイズ,SQL Server：8 KB 固定,Oracle：既定 8 KB（2K〜32K で作成時決定）,一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-006,識別子長,SQL Server：128 文字,Oracle：128 バイト（12.2 以降）,要確認,12.2,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-007,DB サイズ,"SQL Server：524,272 TB",Oracle：BIGFILE 1 表領域で 32 TB（8K）〜128 TB（32K）、表領域 64K,一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-008,DB／インスタンス数,"SQL Server：1 インスタンスに 32,767 DB、1 台 50 インスタンス",Oracle：1 インスタンス 1 CDB、PDB は MAX_PDBS 依存,一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-009,ファイル数,"SQL Server：1 DB に 32,767 ファイル","Oracle：1 DB に 65,533、1 表領域に通常 1,023",一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-010,パーティション数,"SQL Server：15,000",Oracle：1024K−1,一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-011,ユーザー接続数,"SQL Server：32,767","Oracle：SESSIONS 最大 262,143",一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-012,文字列型,"SQL Server：varchar 8,000／varchar(max) 2 GB","Oracle：VARCHAR2 4,000（EXTENDED 32,767）／CLOB 8 TB〜",一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-013,数値精度,SQL Server：decimal 38 桁,Oracle：NUMBER 38 桁,要確認,decimal,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-014,副問い合わせのネスト,SQL Server：32,Oracle：255（WHERE 句）,一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-015,ストアドプロシージャの引数,"SQL Server：2,100",Oracle：本書では未採取,一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S61,,MSS-016,非クラスタ化索引数,SQL Server：999,Oracle：表あたりの索引数は定義なし,一致,,https://learn.microsoft.com/en-us/sql/sql-server/maximum-capacity-specifications-for-sql-server
+oracle-database-spec-sheets,S62,,MSS-017,既定の分離レベル,SQL Server：READ COMMITTED（既定はロック方式）,Oracle：READ COMMITTED（常に MVCC）,要確認,MVCC,https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
+oracle-database-spec-sheets,S62,,MSS-018,READ UNCOMMITTED／REPEATABLE READ,SQL Server：あり,Oracle：なし,一致,,https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
+oracle-database-spec-sheets,S62,,MSS-019,ロックエスカレーション,SQL Server：あり,Oracle：なし,一致,,https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
+oracle-database-spec-sheets,S62,,MSS-020,デッドロック時の巻き戻し範囲,SQL Server：トランザクション全体,Oracle：該当文のみ（ORA-00060）,一致,,https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
+oracle-database-spec-sheets,S62,,MSS-021,行バージョンの格納先,SQL Server：tempdb のバージョンストア,Oracle：UNDO 表領域,要確認,tempdb,https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
+oracle-database-spec-sheets,S63,,FRE-006,インストール時の最小 RAM（DB）,1 GB（推奨 2 GB）,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/ladbi/server-hardware-checklist-for-oracle-database-installation.html
+oracle-database-spec-sheets,S63,,FRE-007,Grid Infrastructure の RAM 要件,8 GB 以上,—,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/ladbi/server-hardware-checklist-for-oracle-database-installation.html
+oracle-database-spec-sheets,S63,,FRE-008,画面解像度,1024×768 以上,サイレント／VNC 利用時は不要,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/ladbi/server-hardware-checklist-for-oracle-database-installation.html
+oracle-database-spec-sheets,S63,,FRE-009,ランレベル,3 または 5,Linux,要確認,Linux,https://docs.oracle.com/en/database/oracle/oracle-database/26/ladbi/server-hardware-checklist-for-oracle-database-installation.html
+oracle-database-spec-sheets,S63,,FRE-010,スワップ・ディスク容量・/tmp 要件,本書では未採取,インストールガイドの該当章を参照,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/ladbi/server-hardware-checklist-for-oracle-database-installation.html
+oracle-database-spec-sheets,S64,,FTR-007,JSON Relational Duality View,利用可,26ai で計算フィールド・GraphQL 拡張・移行ツール追加,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/jsnvu/overview-json-relational-duality-views.html
+oracle-database-spec-sheets,S65,,MEM-020,LOG_BUFFER,2 MB 〜 32 MB（SGA サイズと CPU 数から自動決定）,最小 2 MB、最大は OS 依存。変更不可（静的）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
+oracle-database-spec-sheets,S65,,MEM-021,REDO ストランド数,CPU 16 個ごとに 1、最低 2,1 ストランド 2 MB,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
+oracle-database-spec-sheets,S65,,DEP-020,DBMS_JOB,非推奨（12.2 以降）,DBMS_SCHEDULER へ,要確認,12.2 / DBMS_SCHEDULER,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
+oracle-database-spec-sheets,S66,,VEC-021,Select AI Agent の必要バージョン,19c 19.29 以降または 26ai 23.26 以降,主たる提供先は Autonomous AI Database,要確認,19.29 / 23.26,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/select_ai.html
+oracle-database-spec-sheets,S66,,FTR-006,Select AI,26ai の機能領域として記載,主たる提供先は Autonomous AI Database,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/select_ai.html
+oracle-database-spec-sheets,S67,,MEM-015,DB_CACHE_SIZE（SGA_TARGET 未設定時）,48 MB と 4 MB×CPU 数の大きい方,最小 4 MB×CPU 数。粒度（granule）単位に丸め,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_CACHE_SIZE.html
+oracle-database-spec-sheets,S67,,MEM-016,DB_CACHE_SIZE（SGA_TARGET 設定時）,0（内部決定）,指定値は下限として作用,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_CACHE_SIZE.html
+oracle-database-spec-sheets,S67,,MEM-017,DB_CACHE_SIZE の PDB 設定,Oracle は非推奨,PDB では SGA_TARGET を使う,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_CACHE_SIZE.html
+oracle-database-spec-sheets,S68,,MEM-018,SHARED_POOL_SIZE（SGA_TARGET 未設定時）,64 ビット：128 MB／32 ビット：64 MB,最小は粒度サイズ、最大は OS 依存,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SHARED_POOL_SIZE.html
+oracle-database-spec-sheets,S68,,MEM-019,ASM 使用時の共有プール追加量,外部冗長：100GB ごと 1MB＋2MB,標準冗長：50GB ごと 1MB＋4MB／高冗長：33GB ごと 1MB＋6MB,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SHARED_POOL_SIZE.html
+oracle-database-spec-sheets,S69,,PRC-007,SESSION_CACHED_CURSORS,50,0 〜 OS 依存,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SESSION_CACHED_CURSORS.html
+oracle-database-spec-sheets,S70,,PRC-009,CPU_COUNT,0（OS の CPU 数を動的使用）,0 〜 上限なし（実 CPU 数を超える指定はエラー）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/CPU_COUNT.html
+oracle-database-spec-sheets,S70,,PRC-010,CPU_COUNT の既定上限（特殊インスタンス）,ASM Proxy 2／ASM 4／IOServer 8,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/CPU_COUNT.html
+oracle-database-spec-sheets,S70,,PRC-011,インスタンスケージング,RESOURCE_MANAGER_PLAN 設定時に CPU_COUNT が上限として作用,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/CPU_COUNT.html
+oracle-database-spec-sheets,S71,,PRC-012,JOB_QUEUE_PROCESSES,"min(CPU_COUNT×20, SESSIONS/4)（開いているコンテナ数×2 を下限）","0 〜 4,000",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/JOB_QUEUE_PROCESSES.html
+oracle-database-spec-sheets,S71,,PRC-013,JOB_QUEUE_PROCESSES=0 の影響,スケジューラ・MV 自動リフレッシュ・自動タスクが停止,PDB 単位で 0 にすればその PDB のみ停止,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/JOB_QUEUE_PROCESSES.html
+oracle-database-spec-sheets,S71,,PRC-014,PDB あたりのジョブワーカー推奨,2 以上,CDB ルートは開いているコンテナ数の 2 倍以上,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/JOB_QUEUE_PROCESSES.html
+oracle-database-spec-sheets,S72,,STO-011,FAST_START_MTTR_TARGET,0（無効）,"0 〜 3,600 秒。PDB 変更不可",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/FAST_START_MTTR_TARGET.html
+oracle-database-spec-sheets,S73,,STO-015,DB_BLOCK_CHECKING,FALSE,FALSE|OFF／LOW／MEDIUM／TRUE|FULL,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKING.html
+oracle-database-spec-sheets,S73,,STO-016,DB_BLOCK_CHECKING のオーバーヘッド,1〜10%,DML 集中時はさらに高い,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKING.html
+oracle-database-spec-sheets,S73,,STO-017,DB_BLOCK_CHECKING の PDB 制約,CDB で有効化すると PDB で無効化不可,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKING.html
+oracle-database-spec-sheets,S74,,STO-018,DB_LOST_WRITE_PROTECT,AUTO,AUTO／TYPICAL／FULL／NONE,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_LOST_WRITE_PROTECT.html
+oracle-database-spec-sheets,S74,,STO-019,AUTO の適用ラグ閾値,60 秒 と FSFO 適用ラグ閾値の 2/3 の小さい方,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_LOST_WRITE_PROTECT.html
+oracle-database-spec-sheets,S75,,OPT-006,STATISTICS_LEVEL,TYPICAL,BASIC／TYPICAL／ALL,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/STATISTICS_LEVEL.html
+oracle-database-spec-sheets,S75,,OPT-007,STATISTICS_LEVEL=BASIC の影響,AWR・ADDM・自動統計収集・ASMM・各種アドバイザが停止,Oracle は非推奨,要確認,ASMM,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/STATISTICS_LEVEL.html
+oracle-database-spec-sheets,S76,,PRC-008,CURSOR_SHARING,EXACT,EXACT／FORCE（SIMILAR は廃止済み）,要確認,SIMILAR,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/CURSOR_SHARING.html
+oracle-database-spec-sheets,S76,,DEP-025,CURSOR_SHARING=SIMILAR,現行の選択肢から削除済み,EXACT／FORCE のみ,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/CURSOR_SHARING.html
+oracle-database-spec-sheets,S77,,EDN-018,Autonomous AI Database の結果キャッシュ既定,FORCE,オンプレ既定は MANUAL,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/RESULT_CACHE_MODE.html
+oracle-database-spec-sheets,S77,,OPT-008,RESULT_CACHE_MODE,オンプレ MANUAL／Autonomous FORCE,MANUAL／MANUAL_TEMP／FORCE／FORCE_TEMP,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/RESULT_CACHE_MODE.html
+oracle-database-spec-sheets,S78,,OPT-009,RESULT_CACHE_INTEGRITY,Autonomous AI Database：ENFORCED／それ以外：TRUSTED,ENFORCED／TRUSTED,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/RESULT_CACHE_INTEGRITY.html
+oracle-database-spec-sheets,S79,,OPT-011,PARALLEL_MAX_SERVERS,PARALLEL_THREADS_PER_CPU × CPU_COUNT × 同時並列ユーザー数 × 5,"0 〜 32,767",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_MAX_SERVERS.html
+oracle-database-spec-sheets,S79,,OPT-012,同時並列ユーザー数の決まり方,SGA_TARGET／MEMORY_TARGET 設定時 4、PGA のみ 2、いずれも未設定 1,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_MAX_SERVERS.html
+oracle-database-spec-sheets,S79,,OPT-013,PARALLEL_MAX_SERVERS の上限制約,PROCESSES − 予約プロセス数,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_MAX_SERVERS.html

@@ -4396,19 +4396,9 @@ oracle-database-spec-sheets,S46,,STO-009,PDB の UNDO_RETENTION 継承,19.9 以�
 oracle-database-spec-sheets,S47,,STO-003,DB_FILES,200,最小＝既存データファイルの最大絶対ファイル番号、最大は OS 依存。動的変更不可,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_FILES.html
 oracle-database-spec-sheets,S47,,STO-004,DB_RECOVERY_FILE_DEST_SIZE,0,ALTER SYSTEM ... SID='*'。PDB 変更不可,要確認,ALTER / SID,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_FILES.html
 oracle-database-spec-sheets,S47,,STO-005,FRA サイズ見積の余裕,+10%,ブロック 0・OS ヘッダは計算に含まれない,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_FILES.html
-oracle-database-spec-sheets,S48,,EDN-018,Autonomous AI Database の結果キャッシュ既定,FORCE,オンプレ既定は MANUAL,要確認,FORCE / MANUAL,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/OPTIMIZER_MODE.html
-oracle-database-spec-sheets,S48,,PRC-008,CURSOR_SHARING,EXACT,EXACT／FORCE（SIMILAR は廃止済み）,要確認,EXACT / FORCE / SIMILAR,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/OPTIMIZER_MODE.html
 oracle-database-spec-sheets,S48,,OPT-001,OPTIMIZER_MODE,ALL_ROWS,ALL_ROWS／FIRST_ROWS／FIRST_ROWS_1|10|100|1000,要確認,FIRST_ROWS_1,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/OPTIMIZER_MODE.html
-oracle-database-spec-sheets,S48,,OPT-008,RESULT_CACHE_MODE,オンプレ MANUAL／Autonomous FORCE,MANUAL／MANUAL_TEMP／FORCE／FORCE_TEMP,要確認,MANUAL / Autonomous / FORCE / MANUAL_TEMP / FORCE_TEMP,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/OPTIMIZER_MODE.html
-oracle-database-spec-sheets,S48,,OPT-009,RESULT_CACHE_INTEGRITY,本書では既定値未採取,FORCE 系利用時は ENFORCED を推奨,要確認,FORCE / ENFORCED,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/OPTIMIZER_MODE.html
-oracle-database-spec-sheets,S48,,DEP-025,CURSOR_SHARING=SIMILAR,現行の選択肢から削除済み,EXACT／FORCE のみ,要確認,EXACT / FORCE,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/OPTIMIZER_MODE.html
 oracle-database-spec-sheets,S49,,STO-013,DB_BLOCK_CHECKSUM,TYPICAL,OFF|FALSE／TYPICAL|TRUE／FULL。PDB 変更不可,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKSUM.html
 oracle-database-spec-sheets,S49,,STO-014,DB_BLOCK_CHECKSUM のオーバーヘッド,TYPICAL 1〜2%／FULL 4〜5%,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKSUM.html
-oracle-database-spec-sheets,S49,,STO-015,DB_BLOCK_CHECKING,FALSE,FALSE|OFF／LOW／MEDIUM／TRUE|FULL,要確認,MEDIUM,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKSUM.html
-oracle-database-spec-sheets,S49,,STO-016,DB_BLOCK_CHECKING のオーバーヘッド,1〜10%,DML 集中時はさらに高い,要確認,DML,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKSUM.html
-oracle-database-spec-sheets,S49,,STO-017,DB_BLOCK_CHECKING の PDB 制約,CDB で有効化すると PDB で無効化不可,—,要確認,CDB,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKSUM.html
-oracle-database-spec-sheets,S49,,STO-018,DB_LOST_WRITE_PROTECT,AUTO,AUTO／TYPICAL／FULL／NONE,要確認,AUTO / NONE,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKSUM.html
-oracle-database-spec-sheets,S49,,STO-019,AUTO の適用ラグ閾値,60 秒 と FSFO 適用ラグ閾値の 2/3 の小さい方,—,要確認,FSFO,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKSUM.html
 oracle-database-spec-sheets,S50,,EDN-016,Database In-Memory Base Level,16 GB まで,INMEMORY_FORCE=BASE_LEVEL。RAC はインスタンスあたり 16GB,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/INMEMORY_SIZE.html
 oracle-database-spec-sheets,S50,,MEM-022,INMEMORY_SIZE,0（IM 列ストア無効）,0 〜 SGA の空き。100 MB 未満は「拡張可能・未割当」,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/INMEMORY_SIZE.html
 oracle-database-spec-sheets,S50,,MEM-023,INMEMORY_SIZE の変更,ALTER SYSTEM（起動時の値以上）,有効化には再起動が必要,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/INMEMORY_SIZE.html
@@ -4435,9 +4425,6 @@ oracle-database-spec-sheets,S54,,HAV-014,True Cache,TRUE_CACHE=true のインス
 oracle-database-spec-sheets,S54,,FTR-024,True Cache,26ai で追加,読み取り専用キャッシュ DB,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SQL_TRANSPILER.html
 oracle-database-spec-sheets,S54,,FTR-035,MLE（JavaScript）モジュール／SODA API,26ai で追加,MLE_PROG_LANGUAGES で制御,要確認,MLE_PROG_LANGUAGES,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SQL_TRANSPILER.html
 oracle-database-spec-sheets,S55,,OPT-010,PARALLEL_DEGREE_POLICY,MANUAL,MANUAL／LIMITED／AUTO／ADAPTIVE,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_DEGREE_POLICY.html
-oracle-database-spec-sheets,S55,,OPT-011,PARALLEL_MAX_SERVERS,PARALLEL_THREADS_PER_CPU × CPU_COUNT × 同時並列ユーザー数 × 5,"0 〜 32,767",要確認,"PARALLEL_THREADS_PER_CPU / CPU_COUNT / 32,767",https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_DEGREE_POLICY.html
-oracle-database-spec-sheets,S55,,OPT-012,同時並列ユーザー数の決まり方,SGA_TARGET／MEMORY_TARGET 設定時 4、PGA のみ 2、いずれも未設定 1,—,要確認,SGA_TARGET / MEMORY_TARGET / PGA,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_DEGREE_POLICY.html
-oracle-database-spec-sheets,S55,,OPT-013,PARALLEL_MAX_SERVERS の上限制約,PROCESSES − 予約プロセス数,—,要確認,PROCESSES,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_DEGREE_POLICY.html
 oracle-database-spec-sheets,S55,,OPT-014,並列ヒント使用時,パラメータに関係なく自動 DOP 有効,—,要確認,DOP,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_DEGREE_POLICY.html
 oracle-database-spec-sheets,S56,,PRF-001,FAILED_LOGIN_ATTEMPTS（DEFAULT）,10 回,整数または UNLIMITED,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
 oracle-database-spec-sheets,S56,,PRF-002,PASSWORD_LIFE_TIME（DEFAULT）,180 日,"日数または UNLIMITED（最大 24,855 日）",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/CREATE-PROFILE.html
@@ -4496,26 +4483,39 @@ oracle-database-spec-sheets,S63,,FRE-008,画面解像度,1024×768 以上,サイ
 oracle-database-spec-sheets,S63,,FRE-009,ランレベル,3 または 5,Linux,要確認,Linux,https://docs.oracle.com/en/database/oracle/oracle-database/26/ladbi/server-hardware-checklist-for-oracle-database-installation.html
 oracle-database-spec-sheets,S63,,FRE-010,スワップ・ディスク容量・/tmp 要件,本書では未採取,インストールガイドの該当章を参照,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/ladbi/server-hardware-checklist-for-oracle-database-installation.html
 oracle-database-spec-sheets,S64,,FTR-007,JSON Relational Duality View,利用可,26ai で計算フィールド・GraphQL 拡張・移行ツール追加,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/jsnvu/overview-json-relational-duality-views.html
-oracle-database-spec-sheets,S65,,MEM-015,DB_CACHE_SIZE（SGA_TARGET 未設定時）,48 MB と 4 MB×CPU 数の大きい方,最小 4 MB×CPU 数。粒度（granule）単位に丸め,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,MEM-016,DB_CACHE_SIZE（SGA_TARGET 設定時）,0（内部決定）,指定値は下限として作用,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,MEM-017,DB_CACHE_SIZE の PDB 設定,Oracle は非推奨,PDB では SGA_TARGET を使う,要確認,SGA_TARGET,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,MEM-018,SHARED_POOL_SIZE（SGA_TARGET 未設定時）,64 ビット：128 MB／32 ビット：64 MB,最小は粒度サイズ、最大は OS 依存,要確認,128,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,MEM-019,ASM 使用時の共有プール追加量,外部冗長：100GB ごと 1MB＋2MB,標準冗長：50GB ごと 1MB＋4MB／高冗長：33GB ごと 1MB＋6MB,要確認,100,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
 oracle-database-spec-sheets,S65,,MEM-020,LOG_BUFFER,2 MB 〜 32 MB（SGA サイズと CPU 数から自動決定）,最小 2 MB、最大は OS 依存。変更不可（静的）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
 oracle-database-spec-sheets,S65,,MEM-021,REDO ストランド数,CPU 16 個ごとに 1、最低 2,1 ストランド 2 MB,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,PRC-007,SESSION_CACHED_CURSORS,50,0 〜 OS 依存,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,PRC-009,CPU_COUNT,0（OS の CPU 数を動的使用）,0 〜 上限なし（実 CPU 数を超える指定はエラー）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,PRC-010,CPU_COUNT の既定上限（特殊インスタンス）,ASM Proxy 2／ASM 4／IOServer 8,—,要確認,ASM / Proxy / IOServer,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,PRC-011,インスタンスケージング,RESOURCE_MANAGER_PLAN 設定時に CPU_COUNT が上限として作用,—,要確認,RESOURCE_MANAGER_PLAN / CPU_COUNT,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,PRC-012,JOB_QUEUE_PROCESSES,"min(CPU_COUNT×20, SESSIONS/4)（開いているコンテナ数×2 を下限）","0 〜 4,000",要確認,"CPU_COUNT / SESSIONS / 4,000",https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,PRC-013,JOB_QUEUE_PROCESSES=0 の影響,スケジューラ・MV 自動リフレッシュ・自動タスクが停止,PDB 単位で 0 にすればその PDB のみ停止,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,PRC-014,PDB あたりのジョブワーカー推奨,2 以上,CDB ルートは開いているコンテナ数の 2 倍以上,要確認,CDB,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,STO-011,FAST_START_MTTR_TARGET,0（無効）,"0 〜 3,600 秒。PDB 変更不可",要確認,"3,600",https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,OPT-006,STATISTICS_LEVEL,TYPICAL,BASIC／TYPICAL／ALL,要確認,TYPICAL,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
-oracle-database-spec-sheets,S65,,OPT-007,STATISTICS_LEVEL=BASIC の影響,AWR・ADDM・自動統計収集・ASMM・各種アドバイザが停止,Oracle は非推奨,要確認,AWR / ADDM / ASMM,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
 oracle-database-spec-sheets,S65,,DEP-020,DBMS_JOB,非推奨（12.2 以降）,DBMS_SCHEDULER へ,要確認,12.2 / DBMS_SCHEDULER,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/LOG_BUFFER.html
 oracle-database-spec-sheets,S66,,VEC-021,Select AI Agent の必要バージョン,19c 19.29 以降または 26ai 23.26 以降,主たる提供先は Autonomous AI Database,要確認,19.29 / 23.26,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/select_ai.html
 oracle-database-spec-sheets,S66,,FTR-006,Select AI,26ai の機能領域として記載,主たる提供先は Autonomous AI Database,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/select_ai.html
+oracle-database-spec-sheets,S67,,MEM-015,DB_CACHE_SIZE（SGA_TARGET 未設定時）,48 MB と 4 MB×CPU 数の大きい方,最小 4 MB×CPU 数。粒度（granule）単位に丸め,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_CACHE_SIZE.html
+oracle-database-spec-sheets,S67,,MEM-016,DB_CACHE_SIZE（SGA_TARGET 設定時）,0（内部決定）,指定値は下限として作用,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_CACHE_SIZE.html
+oracle-database-spec-sheets,S67,,MEM-017,DB_CACHE_SIZE の PDB 設定,Oracle は非推奨,PDB では SGA_TARGET を使う,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_CACHE_SIZE.html
+oracle-database-spec-sheets,S68,,MEM-018,SHARED_POOL_SIZE（SGA_TARGET 未設定時）,64 ビット：128 MB／32 ビット：64 MB,最小は粒度サイズ、最大は OS 依存,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SHARED_POOL_SIZE.html
+oracle-database-spec-sheets,S68,,MEM-019,ASM 使用時の共有プール追加量,外部冗長：100GB ごと 1MB＋2MB,標準冗長：50GB ごと 1MB＋4MB／高冗長：33GB ごと 1MB＋6MB,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SHARED_POOL_SIZE.html
+oracle-database-spec-sheets,S69,,PRC-007,SESSION_CACHED_CURSORS,50,0 〜 OS 依存,照合語なし,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/SESSION_CACHED_CURSORS.html
+oracle-database-spec-sheets,S70,,PRC-009,CPU_COUNT,0（OS の CPU 数を動的使用）,0 〜 上限なし（実 CPU 数を超える指定はエラー）,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/CPU_COUNT.html
+oracle-database-spec-sheets,S70,,PRC-010,CPU_COUNT の既定上限（特殊インスタンス）,ASM Proxy 2／ASM 4／IOServer 8,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/CPU_COUNT.html
+oracle-database-spec-sheets,S70,,PRC-011,インスタンスケージング,RESOURCE_MANAGER_PLAN 設定時に CPU_COUNT が上限として作用,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/CPU_COUNT.html
+oracle-database-spec-sheets,S71,,PRC-012,JOB_QUEUE_PROCESSES,"min(CPU_COUNT×20, SESSIONS/4)（開いているコンテナ数×2 を下限）","0 〜 4,000",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/JOB_QUEUE_PROCESSES.html
+oracle-database-spec-sheets,S71,,PRC-013,JOB_QUEUE_PROCESSES=0 の影響,スケジューラ・MV 自動リフレッシュ・自動タスクが停止,PDB 単位で 0 にすればその PDB のみ停止,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/JOB_QUEUE_PROCESSES.html
+oracle-database-spec-sheets,S71,,PRC-014,PDB あたりのジョブワーカー推奨,2 以上,CDB ルートは開いているコンテナ数の 2 倍以上,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/JOB_QUEUE_PROCESSES.html
+oracle-database-spec-sheets,S72,,STO-011,FAST_START_MTTR_TARGET,0（無効）,"0 〜 3,600 秒。PDB 変更不可",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/FAST_START_MTTR_TARGET.html
+oracle-database-spec-sheets,S73,,STO-015,DB_BLOCK_CHECKING,FALSE,FALSE|OFF／LOW／MEDIUM／TRUE|FULL,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKING.html
+oracle-database-spec-sheets,S73,,STO-016,DB_BLOCK_CHECKING のオーバーヘッド,1〜10%,DML 集中時はさらに高い,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKING.html
+oracle-database-spec-sheets,S73,,STO-017,DB_BLOCK_CHECKING の PDB 制約,CDB で有効化すると PDB で無効化不可,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_BLOCK_CHECKING.html
+oracle-database-spec-sheets,S74,,STO-018,DB_LOST_WRITE_PROTECT,AUTO,AUTO／TYPICAL／FULL／NONE,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_LOST_WRITE_PROTECT.html
+oracle-database-spec-sheets,S74,,STO-019,AUTO の適用ラグ閾値,60 秒 と FSFO 適用ラグ閾値の 2/3 の小さい方,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/DB_LOST_WRITE_PROTECT.html
+oracle-database-spec-sheets,S75,,OPT-006,STATISTICS_LEVEL,TYPICAL,BASIC／TYPICAL／ALL,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/STATISTICS_LEVEL.html
+oracle-database-spec-sheets,S75,,OPT-007,STATISTICS_LEVEL=BASIC の影響,AWR・ADDM・自動統計収集・ASMM・各種アドバイザが停止,Oracle は非推奨,要確認,ASMM,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/STATISTICS_LEVEL.html
+oracle-database-spec-sheets,S76,,PRC-008,CURSOR_SHARING,EXACT,EXACT／FORCE（SIMILAR は廃止済み）,要確認,SIMILAR,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/CURSOR_SHARING.html
+oracle-database-spec-sheets,S76,,DEP-025,CURSOR_SHARING=SIMILAR,現行の選択肢から削除済み,EXACT／FORCE のみ,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/CURSOR_SHARING.html
+oracle-database-spec-sheets,S77,,EDN-018,Autonomous AI Database の結果キャッシュ既定,FORCE,オンプレ既定は MANUAL,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/RESULT_CACHE_MODE.html
+oracle-database-spec-sheets,S77,,OPT-008,RESULT_CACHE_MODE,オンプレ MANUAL／Autonomous FORCE,MANUAL／MANUAL_TEMP／FORCE／FORCE_TEMP,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/RESULT_CACHE_MODE.html
+oracle-database-spec-sheets,S78,,OPT-009,RESULT_CACHE_INTEGRITY,Autonomous AI Database：ENFORCED／それ以外：TRUSTED,ENFORCED／TRUSTED,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/RESULT_CACHE_INTEGRITY.html
+oracle-database-spec-sheets,S79,,OPT-011,PARALLEL_MAX_SERVERS,PARALLEL_THREADS_PER_CPU × CPU_COUNT × 同時並列ユーザー数 × 5,"0 〜 32,767",一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_MAX_SERVERS.html
+oracle-database-spec-sheets,S79,,OPT-012,同時並列ユーザー数の決まり方,SGA_TARGET／MEMORY_TARGET 設定時 4、PGA のみ 2、いずれも未設定 1,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_MAX_SERVERS.html
+oracle-database-spec-sheets,S79,,OPT-013,PARALLEL_MAX_SERVERS の上限制約,PROCESSES − 予約プロセス数,—,一致,,https://docs.oracle.com/en/database/oracle/oracle-database/26/refrn/PARALLEL_MAX_SERVERS.html
 postgresql-spec-sheets,S-01,PostgreSQL 18.6 Documentation （PostgreSQL 18.6 文書）,INI-010,リレーションファイルの分割単位,1,1 GB を超えると .1、.2 と分割される,照合語なし,,https://www.postgresql.org/docs/18/index.html
 postgresql-spec-sheets,S-01,PostgreSQL 18.6 Documentation （PostgreSQL 18.6 文書）,CMP-010,識別子の畳み込み,小文字に畳む,引用しない識別子は小文字に変換される。SQL Server は大文字小文字を保持する,一致,,https://www.postgresql.org/docs/18/index.html
 postgresql-spec-sheets,S-01,PostgreSQL 18.6 Documentation （PostgreSQL 18.6 文書）,CMP-011,ALTER SYSTEM の書き込み先,postgresql.auto.conf,postgresql.conf より優先される,要確認,postgresql.auto.conf / postgresql.conf,https://www.postgresql.org/docs/18/index.html
