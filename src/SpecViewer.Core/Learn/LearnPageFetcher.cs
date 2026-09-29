@@ -56,6 +56,18 @@ public sealed class LearnPageFetcher : IDisposable
             }
 
             var html = await response.Content.ReadAsStringAsync(token).ConfigureAwait(false);
+
+            // PDF などの HTML 以外は、タグを剥がしても中身のテキストにならない
+            // （Oracle の価格表はバイナリのまま、Dynamics のライセンス ガイドは
+            // アクセシビリティ レポートだけが読めてしまう）。本文なしとして扱う。
+            var mediaType = response.Content.Headers.ContentType?.MediaType ?? string.Empty;
+            if (!IsReadableText(mediaType, html))
+            {
+                page.IsBinary = true;
+                page.Error = $"HTML 以外のため本文を取得していません（{(mediaType.Length > 0 ? mediaType : "形式不明")}）。";
+                return page;
+            }
+
             Populate(page, html);
             return page;
         }
@@ -69,6 +81,17 @@ public sealed class LearnPageFetcher : IDisposable
             page.Error = "接続できません：" + ex.Message;
             return page;
         }
+    }
+
+    /// <summary>本文テキストとして読める形式か。PDF・画像・オフィス文書は読めない。</summary>
+    public static bool IsReadableText(string mediaType, string body)
+    {
+        if (body.StartsWith("%PDF", StringComparison.Ordinal)) return false;
+        if (mediaType.Length == 0) return true;
+        return mediaType.StartsWith("text/", StringComparison.OrdinalIgnoreCase)
+            || mediaType.Contains("html", StringComparison.OrdinalIgnoreCase)
+            || mediaType.Contains("xml", StringComparison.OrdinalIgnoreCase)
+            || mediaType.Contains("json", StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>取得済みの HTML から各項目を埋める（テストから直接呼べるようにしてある）。</summary>

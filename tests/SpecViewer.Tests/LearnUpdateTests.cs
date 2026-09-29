@@ -793,3 +793,62 @@ public class ValueVerifierTests
         Assert.Empty(ValueVerifier.Tokenize("該当なし"));
     }
 }
+
+/// <summary>PDF などテキストとして読めない出典の扱い。</summary>
+public class BinarySourceTests
+{
+    [Theory]
+    [InlineData("text/html", true)]
+    [InlineData("text/plain", true)]
+    [InlineData("application/xhtml+xml", true)]
+    [InlineData("application/pdf", false)]
+    [InlineData("image/png", false)]
+    [InlineData("application/octet-stream", false)]
+    public void 本文として読める形式かを判定する(string mediaType, bool expected)
+    {
+        Assert.Equal(expected, LearnPageFetcher.IsReadableText(mediaType, "<html><body>x</body></html>"));
+    }
+
+    [Fact]
+    public void 種別が分からなくても中身がPDFなら読めないとみなす()
+    {
+        // Oracle の価格表はバイナリのまま返り、タグを剥がしても文字化けした本文になる。
+        Assert.False(LearnPageFetcher.IsReadableText(string.Empty, "%PDF-1.3\n%âã"));
+    }
+
+    [Fact]
+    public void 本文が無ければ値の照合はしない()
+    {
+        var sheet = new ParameterSheet();
+        sheet.Columns.AddRange(new[] { "ID", "項目", "値・仕様", "備考", "出典" });
+        var row = new ParameterRow();
+        row.Cells.AddRange(new[] { "A-2", "Base ライセンスの定義", "最初の 1 本", "フルユーザー向け", "2" });
+        sheet.Rows.Add(row);
+
+        var checks = ValueVerifier.Check(sheet, "2", body: null);
+        Assert.Equal(ValueVerdict.NoBody, checks[0].Verdict);
+        Assert.Empty(checks[0].Missing);
+    }
+
+    [Fact]
+    public void 値と範囲の列名は成果物ごとの違いを吸収する()
+    {
+        // Fabric と Dynamics 365 は「値・仕様／備考」、標準は「既定値／設定可能範囲・上限」。
+        var sheet = new ParameterSheet();
+        sheet.Columns.AddRange(new[] { "No.", "項目", "値・仕様", "備考", "出典" });
+        var row = new ParameterRow();
+        row.Cells.AddRange(new[] { "A-2", "F2 の CU", "2 CU", "30秒あたり 60 CU 秒", "1" });
+        sheet.Rows.Add(row);
+
+        var checks = ValueVerifier.Check(sheet, "1", "F2 provides 2 CU and 60 CU seconds per 30 seconds.");
+
+        // 「値・仕様」を値の列、「備考」を範囲の列として拾えていること
+        Assert.Equal("2 CU", checks[0].Value);
+        Assert.Equal("30秒あたり 60 CU 秒", checks[0].Range);
+        Assert.Equal("F2 の CU", checks[0].Name);
+
+        // この行のように 2 桁以下の数字と 2 文字の語しか無い値は照合できない。
+        // 「一致」と言い切れないので「照合語なし」に落とすのが正しい。
+        Assert.Equal(ValueVerdict.NoToken, checks[0].Verdict);
+    }
+}

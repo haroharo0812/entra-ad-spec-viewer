@@ -77,6 +77,14 @@ public static class ValueVerifier
         ["OEMConfig"] = new[] { "OEM Config", "OEMConfig" },
         ["ProgramFiles"] = new[] { "Program Files" },
         ["IME"] = new[] { "Intune management extension" },
+        ["ConfigMgr"] = new[] { "Configuration Manager" },
+        ["SCM"] = new[] { "Supply Chain Management" },
+        ["USL"] = new[] { "user subscription license" },
+        ["GPO"] = new[] { "Group Policy" },
+        ["LCS"] = new[] { "Lifecycle Services" },
+        ["OCI"] = new[] { "Oracle Cloud Infrastructure" },
+        ["ADK"] = new[] { "Assessment and Deployment Kit", "Windows ADK" },
+        ["WinPE"] = new[] { "Windows PE", "Preinstallation Environment" },
     };
 
     // 「aka.ms/CopilotLicenseDetails」「config.office.com」のような URL は、本文抽出で
@@ -90,6 +98,9 @@ public static class ValueVerifier
     {
         "the", "and", "for", "with", "from", "not", "any", "all", "per", "その", "なし", "あり",
         "OFF", "ON", "Yes", "No", "URL", "ID", "OS", "PC",
+        // 「Microsoft 365」「Dynamics 365」「Office 365」の一部として出るだけで、
+        // それ自体が設定値になることはない。
+        "365",
     };
 
     /// <summary>値のセルから照合に使う語を取り出す。</summary>
@@ -167,9 +178,12 @@ public static class ValueVerifier
         int sourceCol = sheet.SourceColumnIndex;
         if (sourceCol < 0) return checks;
 
-        int valueCol = IndexOf(sheet.Columns, "既定値");
-        int rangeCol = IndexOf(sheet.Columns, "設定可能範囲", "上限");
-        int nameCol = IndexOf(sheet.Columns, "パラメータ");
+        // 列名は成果物ごとに違う。「既定値／設定可能範囲・上限」が標準だが、Fabric と Dynamics 365 は
+        // 「値・仕様／備考」、Windows 11 のレジストリ編は「既定値・本機値／意味・設定可能範囲」。
+        // キーワードの並び順が優先されるので、狭い語を先に置く（「既定値」を「値」より先に）。
+        int valueCol = IndexOf(sheet.Columns, "既定値", "値・仕様", "値");
+        int rangeCol = IndexOf(sheet.Columns, "設定可能範囲", "上限", "内容", "備考");
+        int nameCol = IndexOf(sheet.Columns, "パラメータ", "項目");
 
         foreach (var row in sheet.Rows)
         {

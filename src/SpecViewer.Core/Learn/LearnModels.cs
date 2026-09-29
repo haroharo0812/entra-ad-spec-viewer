@@ -22,6 +22,9 @@ public sealed class LearnPage
     public string ContentHash { get; set; } = string.Empty;
     public int ContentLength => ContentText.Length;
 
+    /// <summary>PDF など、本文テキストとして読めない形式だった。</summary>
+    public bool IsBinary { get; set; }
+
     public bool Ok => Error is null && HttpStatus is >= 200 and < 300;
 }
 
@@ -41,6 +44,9 @@ public sealed class SourceSnapshot
     public int ContentLength { get; set; }
     public string ContentText { get; set; } = string.Empty;
 
+    /// <summary>PDF など、本文テキストとして読めない形式だった。</summary>
+    public bool IsBinary { get; set; }
+
     public static SourceSnapshot From(string sourceId, LearnPage page) => new()
     {
         SourceId = sourceId,
@@ -55,6 +61,7 @@ public sealed class SourceSnapshot
         ContentHash = page.ContentHash,
         ContentLength = page.ContentLength,
         ContentText = page.ContentText,
+        IsBinary = page.IsBinary,
     };
 }
 
