@@ -155,10 +155,19 @@ public static class ValueVerifier
         if (bare != token && body.Contains(bare, StringComparison.Ordinal)) return true;
 
         // 逆に記録が「1000」で本文が「1,000」の場合。
-        if (bare.Length > 3)
+        if (!long.TryParse(bare, out var n)) return false;
+        if (bare.Length > 3 && body.Contains(n.ToString("N0"), StringComparison.Ordinal)) return true;
+
+        // 英語の文書は大きい数を語で書く（PostgreSQL は「The default is 50 million transactions」）。
+        // 「50,000,000」と「50 million」を同じものとして扱う。
+        foreach (var (unit, word) in new[] { (1_000_000_000L, "billion"), (1_000_000L, "million"), (1_000L, "thousand") })
         {
-            var grouped = long.TryParse(bare, out var n) ? n.ToString("N0") : null;
-            if (grouped is not null && body.Contains(grouped, StringComparison.Ordinal)) return true;
+            if (n < unit) continue;
+            var scaled = (decimal)n / unit;
+            var text = scaled == decimal.Truncate(scaled)
+                ? decimal.Truncate(scaled).ToString(System.Globalization.CultureInfo.InvariantCulture)
+                : scaled.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture);
+            if (body.Contains(text + " " + word, StringComparison.OrdinalIgnoreCase)) return true;
         }
         return false;
     }

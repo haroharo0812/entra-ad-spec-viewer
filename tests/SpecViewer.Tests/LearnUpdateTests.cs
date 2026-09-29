@@ -852,3 +852,23 @@ public class BinarySourceTests
         Assert.Equal(ValueVerdict.NoToken, checks[0].Verdict);
     }
 }
+
+/// <summary>英語の文書は大きい数を語で書く（PostgreSQL の「The default is 50 million」）。</summary>
+public class LargeNumberWordTests
+{
+    [Theory]
+    [InlineData("The default is 50 million transactions.", "50,000,000")]
+    [InlineData("The default is 5 million multixacts.", "5,000,000")]
+    [InlineData("up to 1.6 billion", "1,600,000,000")]
+    [InlineData("about 400 million", "400000000")]
+    public void 百万や十億の語と数字を同じものとして扱う(string body, string token)
+    {
+        Assert.True(ValueVerifier.Contains(body, token));
+    }
+
+    [Fact]
+    public void 語が違えば一致とはしない()
+    {
+        Assert.False(ValueVerifier.Contains("The default is 50 million transactions.", "60,000,000"));
+    }
+}
