@@ -69,6 +69,18 @@ powershell -ExecutionPolicy Bypass -File tools\create-shortcut.ps1
 **保存先**：`%LOCALAPPDATA%\SpecViewer\snapshots\<フォルダー名>_<編番号>\<出典ID>.json`（1 出典あたり直近 5 世代。
 本文が前回と同じなら世代を増やさず日時だけ更新）。データセットごとに分かれるので、別の調査結果と混ざりません。
 
+**値の照合（`verify`）**：日付を直しただけでは本文が古いままなので、記録した値が取得し直した本文にまだ
+残っているかを別に見ます。値から数字と英字語を取り出して本文と突き合わせ、**一致／要確認／照合語なし**に分けます。
+判定を素直に作ると表記違いで大量に「要確認」が出るため、次を入れてあります。
+
+- 日付は照合語にしない（本文は「July 25, 2025」と書くので `2025-07-25` では当たらない）。伏せないと `07` `25` が数字として残る
+- 2 桁以下の数字は使わない（本文のどこにでも出る）。版番号 `2503` や上限 `20,000` は残す
+- ドメイン（`aka.ms` `config.office.com`）は使わない。本文抽出がリンク先 URL を落とすため
+- 成果物の略記（`M365`→Microsoft 365、`HKLM`→HKEY_LOCAL_MACHINE など）は正式名でも照合する
+- **1 行が複数の出典を挙げている場合は、そのすべての本文を見る**（片方に無くてももう片方にあれば裏付けはある）
+
+**新しい値を決めるところまではしません**。消えていたら原典を読んで人が直します。
+
 **書き戻し**：［日付を HTML に反映］は、出典一覧表の**「文書更新日」セルだけ**を書き換えます（実行前に確認ダイアログ、
 書き換え前に `.bak_yyyyMMddHHmmss` を作成）。書き方は成果物ごとに違う（`2024-12-19<br>（更新 2026-08-31）` /
 `2026-06-23<br>(2026-08-14)` / `2026-08-11／2026-09-09` / 日付 1 つ）ので、**元のセルの区切りと改行を引き継ぎます**。**本文・パラメータの値は書き換えません**——どの記述をどう直すかは人の判断が要るため、
@@ -89,6 +101,9 @@ tools\SpecViewer.Cli\bin\Debug\net10.0\SpecViewer.Cli.exe check --delay 300 --cs
 
 rem 1 フォルダーだけ
 SpecViewer.Cli.exe check --folder intune
+
+rem 記録した値が、取得し直した本文にまだ残っているかを見る（通信しない）
+SpecViewer.Cli.exe verify --folder mde --all-sources --csv build\値の照合.csv
 
 rem 反映（まず --dry-run で確認してから実行する）
 SpecViewer.Cli.exe apply-date --folder entra-ad-spec-sheets --source S-10 --dry-run
@@ -150,7 +165,7 @@ entra-ad-spec-viewer/
 │  │   └─ Export/           CSV 書き出し
 │  └─ SpecViewer.App/       WinForms（.NET 10）
 │      └─ Controls/         章本文のレンダラー（段落・表・注記ボックス）
-├─ tests/SpecViewer.Tests/  xUnit（169 件）
+├─ tests/SpecViewer.Tests/  xUnit（177 件）
 ├─ tools/                   画面キャプチャ・ショートカット作成の PowerShell
 ├─ build/make-icon.ps1      アプリアイコン（app.ico）の生成
 └─ build/screenshots/       動作確認時のスクリーンショット（15 枚）

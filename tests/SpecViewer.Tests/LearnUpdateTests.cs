@@ -708,3 +708,82 @@ public class SnapshotKeyTests
         }
     }
 }
+
+/// <summary>記録した値が取得し直した本文に残っているかの照合。</summary>
+public class ValueVerifierTests
+{
+    [Fact]
+    public void 日付は照合語にしない()
+    {
+        // 「2025-07-25」は本文では「July 25, 2025」と書かれるので照合しても必ず外れる。
+        // 伏せておかないと「07」「25」が数字として拾われてしまう。
+        var tokens = ValueVerifier.Tokenize("2025-07-25 以降、Copilot アプリを制御しない");
+        Assert.DoesNotContain("07", tokens);
+        Assert.DoesNotContain("25", tokens);
+        Assert.DoesNotContain("2025-07-25", tokens);
+    }
+
+    [Fact]
+    public void 二桁以下の数字は照合語にしない()
+    {
+        var tokens = ValueVerifier.Tokenize("最大 20,000 サイト、既定は 5 件、版は 2503");
+        Assert.Contains("20,000", tokens);
+        Assert.Contains("2503", tokens);
+        Assert.DoesNotContain("5", tokens);
+    }
+
+    [Fact]
+    public void 版番号のドット区切りは残す()
+    {
+        Assert.Contains("10.0.26100", ValueVerifier.Tokenize("Windows 11 24H2（10.0.26100）"));
+    }
+
+    [Fact]
+    public void ドメインは照合語にしない()
+    {
+        // 本文抽出はリンク先 URL を落とすので、ドメインで照合すると必ず「本文に無い語」になる。
+        var tokens = ValueVerifier.Tokenize("Connectivity Test tool（connectivity.office.com）");
+        Assert.DoesNotContain("connectivity.office.com", tokens);
+        Assert.Contains("Connectivity", tokens);
+    }
+
+    [Fact]
+    public void けた区切りの有無を吸収する()
+    {
+        Assert.True(ValueVerifier.Contains("up to 20000 sites", "20,000"));
+        Assert.True(ValueVerifier.Contains("up to 20,000 sites", "20000"));
+    }
+
+    [Fact]
+    public void 成果物の略記は正式名で照合する()
+    {
+        Assert.True(ValueVerifier.Contains("requires Microsoft 365 E5", "M365"));
+        Assert.True(ValueVerifier.Contains(@"HKEY_LOCAL_MACHINE\SOFTWARE", "HKLM"));
+        Assert.False(ValueVerifier.Contains("requires Microsoft 365 E5", "O365"));
+    }
+
+    [Fact]
+    public void 併記したもう一方の出典に書いてあれば裏付けとみなす()
+    {
+        var sheet = new ParameterSheet();
+        sheet.Columns.AddRange(new[] { "ID", "パラメータ", "既定値", "設定可能範囲・上限", "単位", "適用スコープ", "出典" });
+        var row = new ParameterRow();
+        row.Cells.AddRange(new[] { "ISC-004", "IME の非対応環境", "—", "Windows Home、Surface Hub", "—", "デバイス", "S-14, S-17" });
+        sheet.Rows.Add(row);
+
+        // S-14 には Surface Hub が無いが、併記している S-17 にはある
+        var alone = ValueVerifier.Check(sheet, "S-14", "excluding Windows Home and devices in S mode");
+        Assert.Equal(ValueVerdict.Miss, alone[0].Verdict);
+
+        var together = ValueVerifier.Check(sheet, "S-14", "excluding Windows Home and devices in S mode",
+            id => id == "S-17" ? "Scripts don't run on Surface Hubs or Windows in S mode." : null);
+        Assert.Equal(ValueVerdict.Match, together[0].Verdict);
+    }
+
+    [Fact]
+    public void 値が無い行は照合しない()
+    {
+        Assert.Empty(ValueVerifier.Tokenize("—"));
+        Assert.Empty(ValueVerifier.Tokenize("該当なし"));
+    }
+}

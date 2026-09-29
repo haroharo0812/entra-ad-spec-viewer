@@ -10,3 +10,5 @@ build/update-check-all.csv
 build/update-check-all.log
 build/before-apply.csv
 build/要見直しパラメータ.md
+build/verify-*.csv
+build/値の照合.csv

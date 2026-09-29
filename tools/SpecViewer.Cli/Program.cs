@@ -31,6 +31,7 @@ internal static class Program
         {
             "check" => await CheckAsync(root, options),
             "apply-date" => ApplyDate(root, options),
+            "verify" => Verify(root, options),
             _ => Usage(),
         };
     }
@@ -46,6 +47,7 @@ internal static class Program
         Console.WriteLine("""
             使い方:
               SpecViewer.Cli check [--root <dir>] [--folder <名前|all>] [--delay 400] [--csv out.csv] [--changed-only]
+              SpecViewer.Cli verify [--folder <名前|all>] [--csv out.csv] [--all-sources]
               SpecViewer.Cli apply-date --folder <名前|all> --source <出典ID|all> [--date <文字列>] [--dry-run]
                   --source all … 直前の check で「更新あり」になった出典をまとめて反映する
                                  （1 ファイルにつきバックアップは 1 つ）
@@ -246,6 +248,77 @@ internal static class Program
         }
 
         Console.WriteLine(dryRun ? $"[dry-run] 反映対象 {applied} 件" : $"{applied} 件を反映しました。");
+        return 0;
+    }
+
+    /// <summary>
+    /// 記録したパラメータの値が、取得し直した本文にまだ残っているかを見る。通信はしない
+    /// （直前の check で保存したスナップショットを使う）。既定では「更新あり」だった出典だけ。
+    /// </summary>
+    private static int Verify(string root, Dictionary<string, string> options)
+    {
+        var folders = DatasetLoader.Discover(root);
+        var wanted = options.GetValueOrDefault("folder") ?? "all";
+        if (!string.Equals(wanted, "all", StringComparison.OrdinalIgnoreCase))
+        {
+            folders = folders.Where(f => f.FolderName.Contains(wanted, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
+        bool allSources = options.ContainsKey("all-sources");
+
+        var rows = new List<(string Folder, UpdateCheckResult Src, ValueCheck Check)>();
+        using var fetcher = new LearnPageFetcher();
+
+        foreach (var folder in folders)
+        {
+            for (int i = 0; i < folder.Sets.Count; i++)
+            {
+                var set = DatasetLoader.Load(folder.Sets[i]);
+                if (set.Sources is null || set.Parameters is null) continue;
+
+                var store = new SnapshotStore(DatasetKey(folder, i));
+                var results = new UpdateChecker(fetcher, store).BuildFromStore(set);
+                foreach (var r in results)
+                {
+                    if (!allSources && r.Status != UpdateStatus.Outdated) continue;
+                    if (r.AffectedParameters.Count == 0) continue;
+
+                    var body = store.Load(r.SourceId).Latest?.ContentText;
+                    foreach (var c in ValueVerifier.Check(set.Parameters, r.SourceId, body,
+                                 otherId => store.Load(otherId).Latest?.ContentText))
+                    {
+                        rows.Add((folder.FolderName, r, c));
+                    }
+                }
+            }
+        }
+
+        foreach (var g in rows.GroupBy(x => x.Folder).OrderBy(x => x.Key))
+        {
+            Console.WriteLine($"{g.Key,-30}対象 {g.Count(),3} / 一致 {g.Count(x => x.Check.Verdict == ValueVerdict.Match),3}" +
+                              $" / 要確認 {g.Count(x => x.Check.Verdict == ValueVerdict.Miss),3}" +
+                              $" / 照合語なし {g.Count(x => x.Check.Verdict == ValueVerdict.NoToken),3}" +
+                              $" / 本文なし {g.Count(x => x.Check.Verdict == ValueVerdict.NoBody),3}");
+        }
+        Console.WriteLine();
+        Console.WriteLine($"合計 {rows.Count} / 一致 {rows.Count(x => x.Check.Verdict == ValueVerdict.Match)}" +
+                          $" / 要確認 {rows.Count(x => x.Check.Verdict == ValueVerdict.Miss)}" +
+                          $" / 照合語なし {rows.Count(x => x.Check.Verdict == ValueVerdict.NoToken)}" +
+                          $" / 本文なし {rows.Count(x => x.Check.Verdict == ValueVerdict.NoBody)}");
+
+        if (options.TryGetValue("csv", out var csvPath))
+        {
+            var csv = CsvWriter.BuildCsv(
+                new[] { "フォルダー", "出典ID", "出典原題", "パラメータID", "パラメータ", "既定値", "設定可能範囲・上限", "判定", "本文に無い語", "URL" },
+                rows.Select(x => (IEnumerable<string>)new[]
+                {
+                    x.Folder, x.Src.SourceId, x.Src.Title, x.Check.ParameterId, x.Check.Name,
+                    x.Check.Value, x.Check.Range, x.Check.VerdictLabel,
+                    string.Join(" / ", x.Check.Missing), x.Src.Url,
+                }));
+            File.WriteAllText(csvPath, csv, new UTF8Encoding(true));
+            Console.WriteLine();
+            Console.WriteLine($"CSV を書き出しました: {csvPath}");
+        }
         return 0;
     }
 
