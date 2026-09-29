@@ -12,3 +12,5 @@ build/before-apply.csv
 build/要見直しパラメータ.md
 build/verify-*.csv
 build/値の照合.csv
+build/値の照合_全体.csv
+build/値の照合_報告.md
