@@ -63,6 +63,9 @@ internal sealed class MainForm : Form
     private readonly DataGridView _hitGrid = new();
     private readonly Label _hitCount = new() { AutoSize = true, ForeColor = AppTheme.Ink2 };
 
+    // 更新確認（MS Learn）
+    private readonly UpdateCheckView _updateView = new() { Dock = DockStyle.Fill };
+
     private SplitContainer _specSplit = null!;
     private SplitContainer _paramSplit = null!;
     private SplitContainer _sourceSplit = null!;
@@ -89,6 +92,9 @@ internal sealed class MainForm : Form
         _tabs.TabPages.Add(BuildParameterTab());
         _tabs.TabPages.Add(BuildSourceTab());
         _tabs.TabPages.Add(BuildSearchTab());
+        _tabs.TabPages.Add(BuildUpdateTab());
+
+        _updateView.SetCallbacks(JumpToSource, JumpToParameter, SetStatus, ReloadCurrent);
 
         Load += (_, _) => InitializeData();
         Shown += (_, _) => ApplySplitterDistances();
@@ -127,6 +133,8 @@ internal sealed class MainForm : Form
         var file = new ToolStripMenuItem("ファイル(&F)");
         file.DropDownItems.Add(new ToolStripMenuItem("フォルダーを開く(&O)...", null, (_, _) => BrowseFolder()));
         file.DropDownItems.Add(new ToolStripMenuItem("再読み込み(&R)", null, (_, _) => ReloadCurrent()) { ShortcutKeys = Keys.F5 });
+        file.DropDownItems.Add(new ToolStripSeparator());
+        file.DropDownItems.Add(new ToolStripMenuItem("MS Learn の最新情報を確認(&U)", null, (_, _) => _tabs.SelectedIndex = 5));
         file.DropDownItems.Add(new ToolStripSeparator());
         file.DropDownItems.Add(new ToolStripMenuItem("パラメータを CSV 出力(&P)...", null, (_, _) => ExportParameters()));
         file.DropDownItems.Add(new ToolStripMenuItem("出典を CSV 出力(&S)...", null, (_, _) => ExportSources()));
@@ -551,6 +559,15 @@ internal sealed class MainForm : Form
         return page;
     }
 
+    // ───────────────────────────── 更新確認タブ
+
+    private TabPage BuildUpdateTab()
+    {
+        var page = new TabPage("⑥ 更新確認（MS Learn）") { BackColor = AppTheme.Bg2 };
+        page.Controls.Add(_updateView);
+        return page;
+    }
+
     // ───────────────────────────── 部品
 
     private static Label MakeLabel(string text) => new()
@@ -580,6 +597,7 @@ internal sealed class MainForm : Form
         SafeSetSplitter(_specSplit, (int)(Math.Max(260, Width * 0.24)));
         SafeSetSplitter(_paramSplit, (int)(Math.Max(320, (Height - 220) * 0.62)));
         SafeSetSplitter(_sourceSplit, (int)(Math.Max(300, (Height - 220) * 0.58)));
+        _updateView.SetSplitterDistance((int)Math.Max(300, (Height - 220) * 0.55));
     }
 
     private static void SafeSetSplitter(SplitContainer split, int distance)
@@ -735,6 +753,7 @@ internal sealed class MainForm : Form
         PopulateParameters();
         PopulateMethodCombo();
         PopulateSources();
+        _updateView.Bind(_set, CurrentDatasetKey());
         _hitGrid.Rows.Clear();
         _hitCount.Text = string.Empty;
 
@@ -747,6 +766,15 @@ internal sealed class MainForm : Form
     }
 
     private void SetStatus(string text) => _statusText.Text = text;
+
+    /// <summary>スナップショットの保存先を分けるためのキー（フォルダー名＋編番号）。</summary>
+    private string CurrentDatasetKey()
+    {
+        if (_set is null) return "default";
+        var folder = Path.GetFileName(_set.FolderPath.TrimEnd(Path.DirectorySeparatorChar));
+        int index = _setCombo.SelectedIndex >= 0 ? _setCombo.SelectedIndex + 1 : 1;
+        return $"{folder}_{index}";
+    }
 
     // ───────────────────────────── 概要
 
