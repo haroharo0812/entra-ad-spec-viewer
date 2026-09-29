@@ -8,3 +8,5 @@ publish/
 build/dataset-probe.txt
 build/update-check-all.csv
 build/update-check-all.log
+build/before-apply.csv
+build/要見直しパラメータ.md

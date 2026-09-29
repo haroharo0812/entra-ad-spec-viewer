@@ -553,6 +553,8 @@ public class KnownDatasetCountsTests
 {
     // 出典件数は各成果物が冒頭で宣言している件数に合わせている（configmgr 57・mde 61・oracle 66 など）。
     // 末尾の「未確認事項の一覧」のように ID 列を持つだけの表は出典に数えない。
+    // パラメータ件数は成果物 HTML の現物に追従する。ほかのプロジェクトが同じ HTML を
+    // 更新することがあるので、ここが落ちたらまず成果物側の更新を疑う。
     [Theory]
     [InlineData("configmgr-spec-sheets", 626, 57)]
     [InlineData("dynamics365-spec-sheets", 447, 41)]
@@ -564,7 +566,7 @@ public class KnownDatasetCountsTests
     [InlineData("oracle-database-spec-sheets", 459, 66)]
     [InlineData("postgresql-spec-sheets", 587, 65)]
     [InlineData("powerplatform-spec-sheets", 337, 39)]
-    [InlineData("windows-kitting-spec-sheets", 476, 51)]
+    [InlineData("windows-kitting-spec-sheets", 477, 51)]
     public void 既知のパラメータ件数と出典件数に一致する(string folderName, int parameters, int sources)
     {
         var root = TestPaths.CaludeRoot;

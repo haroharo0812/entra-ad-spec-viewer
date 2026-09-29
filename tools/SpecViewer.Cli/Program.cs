@@ -46,7 +46,9 @@ internal static class Program
         Console.WriteLine("""
             使い方:
               SpecViewer.Cli check [--root <dir>] [--folder <名前|all>] [--delay 400] [--csv out.csv] [--changed-only]
-              SpecViewer.Cli apply-date --folder <名前> --source <出典ID> [--date <文字列>] [--dry-run]
+              SpecViewer.Cli apply-date --folder <名前|all> --source <出典ID|all> [--date <文字列>] [--dry-run]
+                  --source all … 直前の check で「更新あり」になった出典をまとめて反映する
+                                 （1 ファイルにつきバックアップは 1 つ）
             """);
     }
 
@@ -183,8 +185,77 @@ internal static class Program
         return 0;
     }
 
+    /// <summary>
+    /// 「更新あり」の出典をまとめて反映する。1 ファイルにつきバックアップは 1 つだけ作る
+    /// （1 件ずつ apply-date を呼ぶと .bak が出典の数だけ増えてしまう）。
+    /// </summary>
+    private static int ApplyOutdated(string root, Dictionary<string, string> options)
+    {
+        var folders = DatasetLoader.Discover(root);
+        var wanted = options.GetValueOrDefault("folder") ?? "all";
+        if (!string.Equals(wanted, "all", StringComparison.OrdinalIgnoreCase))
+        {
+            folders = folders.Where(f => f.FolderName.Contains(wanted, StringComparison.OrdinalIgnoreCase)).ToList();
+        }
+        bool dryRun = options.ContainsKey("dry-run");
+        int applied = 0;
+
+        foreach (var folder in folders)
+        {
+            for (int i = 0; i < folder.Sets.Count; i++)
+            {
+                var set = DatasetLoader.Load(folder.Sets[i]);
+                if (set.Sources is null || set.SourcePath is null) continue;
+
+                var store = new SnapshotStore(DatasetKey(folder, i));
+                var results = new UpdateChecker(new LearnPageFetcher(), store).BuildFromStore(set)
+                    .Where(r => r.Status == UpdateStatus.Outdated)
+                    .ToList();
+                if (results.Count == 0) continue;
+
+                string html = File.ReadAllText(set.SourcePath);
+                var lines = new List<string>();
+                foreach (var r in results)
+                {
+                    var ms = r.LearnMsDate;
+                    if (ms is null) continue;
+                    var (next, res) = SourceDateUpdater.Apply(html, r.SourceId, ms.Value, r.LearnUpdatedAt);
+                    if (!res.Updated) { lines.Add($"  [skip] {r.SourceId}: {res.Message}"); continue; }
+                    html = next;
+                    lines.Add($"  {r.SourceId,-7}「{res.OldText}」→「{res.NewText}」  影響パラメータ {r.AffectedParameters.Count} 件");
+                    applied++;
+                }
+                if (lines.Count == 0) continue;
+
+                Console.WriteLine($"{folder.FolderName} 第{i + 1}編 — {Path.GetFileName(set.SourcePath)}");
+                foreach (var line in lines) Console.WriteLine(line);
+
+                if (dryRun)
+                {
+                    Console.WriteLine("  [dry-run] 書き込みはしていません。");
+                }
+                else
+                {
+                    var backup = set.SourcePath + ".bak_" + DateTime.Now.ToString("yyyyMMddHHmmss");
+                    File.Copy(set.SourcePath, backup, overwrite: false);
+                    File.WriteAllText(set.SourcePath, html);
+                    Console.WriteLine($"  → 書き込みました（バックアップ: {Path.GetFileName(backup)}）");
+                }
+                Console.WriteLine();
+            }
+        }
+
+        Console.WriteLine(dryRun ? $"[dry-run] 反映対象 {applied} 件" : $"{applied} 件を反映しました。");
+        return 0;
+    }
+
     private static int ApplyDate(string root, Dictionary<string, string> options)
     {
+        if (string.Equals(options.GetValueOrDefault("source"), "all", StringComparison.OrdinalIgnoreCase))
+        {
+            return ApplyOutdated(root, options);
+        }
+
         var folderName = options.GetValueOrDefault("folder");
         var sourceId = options.GetValueOrDefault("source");
         if (folderName is null || sourceId is null)

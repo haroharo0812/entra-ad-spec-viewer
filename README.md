@@ -70,7 +70,8 @@ powershell -ExecutionPolicy Bypass -File tools\create-shortcut.ps1
 本文が前回と同じなら世代を増やさず日時だけ更新）。データセットごとに分かれるので、別の調査結果と混ざりません。
 
 **書き戻し**：［日付を HTML に反映］は、出典一覧表の**「文書更新日」セルだけ**を書き換えます（実行前に確認ダイアログ、
-書き換え前に `.bak_yyyyMMddHHmmss` を作成）。**本文・パラメータの値は書き換えません**——どの記述をどう直すかは人の判断が要るため、
+書き換え前に `.bak_yyyyMMddHHmmss` を作成）。書き方は成果物ごとに違う（`2024-12-19<br>（更新 2026-08-31）` /
+`2026-06-23<br>(2026-08-14)` / `2026-08-11／2026-09-09` / 日付 1 つ）ので、**元のセルの区切りと改行を引き継ぎます**。**本文・パラメータの値は書き換えません**——どの記述をどう直すかは人の判断が要るため、
 代わりに「その出典を根拠にしているパラメータの一覧」を示します。
 
 **通信の作法**：既定で 1 件ごとに 400 ms 空けます（画面で変更可）。中止ボタンでいつでも止められ、そこまでの結果は保存されます。
@@ -92,6 +93,10 @@ SpecViewer.Cli.exe check --folder intune
 rem 反映（まず --dry-run で確認してから実行する）
 SpecViewer.Cli.exe apply-date --folder entra-ad-spec-sheets --source S-10 --dry-run
 SpecViewer.Cli.exe apply-date --folder entra-ad-spec-sheets --source S-10
+
+rem 直前の check で「更新あり」になった出典をまとめて反映（1 ファイルにつきバックアップは 1 つ）
+SpecViewer.Cli.exe apply-date --folder all --source all --dry-run
+SpecViewer.Cli.exe apply-date --folder all --source all
 ```
 
 ## 4. 読み込めるデータ
