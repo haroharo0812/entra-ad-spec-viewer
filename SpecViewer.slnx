@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SpecViewer.App/SpecViewer.App.csproj" />
+    <Project Path="src/SpecViewer.Core/SpecViewer.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SpecViewer.Tests/SpecViewer.Tests.csproj" />
+  </Folder>
+</Solution>

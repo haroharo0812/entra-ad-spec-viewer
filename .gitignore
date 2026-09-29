@@ -1,0 +1,8 @@
+# ビルド生成物
+bin/
+obj/
+publish/
+*.user
+
+# 実行時に自動生成されるもの（tools\capture*.ps1 とテストが作る）
+build/dataset-probe.txt
