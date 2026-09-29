@@ -671,3 +671,40 @@ public class UpdateStatusRuleTests
         Assert.Equal(UpdateStatus.Unknown, Check("—", "2026-07-29", "2026-07-29").Status);
     }
 }
+
+public class SnapshotKeyTests
+{
+    [Theory]
+    [InlineData("entra-ad-spec-sheets", 0, "entra-ad-spec-sheets_1")]
+    [InlineData("windows11-enterprise-spec-sheets", 1, "windows11-enterprise-spec-sheets_2")]
+    public void 画面とCLIで同じ保存キーになる(string folder, int index, string expected)
+    {
+        Assert.Equal(expected, SnapshotStore.KeyFor(folder, index));
+    }
+
+    [Fact]
+    public void 使えない文字は置き換える()
+    {
+        Assert.Equal("a_b_1", SnapshotStore.KeyFor("a/b", 0));
+    }
+
+    [Fact]
+    public void キーで保存先フォルダーが分かれる()
+    {
+        var dir = Directory.CreateTempSubdirectory("specviewer-key").FullName;
+        try
+        {
+            var a = new SnapshotStore(SnapshotStore.KeyFor("folder-x", 0), dir);
+            var b = new SnapshotStore(SnapshotStore.KeyFor("folder-x", 1), dir);
+            Assert.NotEqual(a.Folder, b.Folder);
+
+            a.Save(new SourceSnapshot { SourceId = "S-01", ContentHash = "h", ContentText = "第1編", FetchedAt = DateTime.Now });
+            Assert.Empty(b.Load("S-01").History);
+            Assert.Single(a.Load("S-01").History);
+        }
+        finally
+        {
+            Directory.Delete(dir, true);
+        }
+    }
+}

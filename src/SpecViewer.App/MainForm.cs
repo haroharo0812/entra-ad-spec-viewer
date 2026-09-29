@@ -772,8 +772,8 @@ internal sealed class MainForm : Form
     {
         if (_set is null) return "default";
         var folder = Path.GetFileName(_set.FolderPath.TrimEnd(Path.DirectorySeparatorChar));
-        int index = _setCombo.SelectedIndex >= 0 ? _setCombo.SelectedIndex + 1 : 1;
-        return $"{folder}_{index}";
+        int index = _setCombo.SelectedIndex >= 0 ? _setCombo.SelectedIndex : 0;
+        return SpecViewer.Core.Learn.SnapshotStore.KeyFor(folder, index);
     }
 
     // ───────────────────────────── 概要

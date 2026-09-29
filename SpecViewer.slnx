@@ -6,4 +6,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/SpecViewer.Tests/SpecViewer.Tests.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/SpecViewer.Cli/SpecViewer.Cli.csproj" />
+  </Folder>
 </Solution>

@@ -75,6 +75,25 @@ powershell -ExecutionPolicy Bypass -File tools\create-shortcut.ps1
 
 **通信の作法**：既定で 1 件ごとに 400 ms 空けます（画面で変更可）。中止ボタンでいつでも止められ、そこまでの結果は保存されます。
 
+### 画面を開かずに確認する（CLI）
+
+全フォルダーをまとめて確認したいときは `tools\SpecViewer.Cli` を使います。画面と同じ Core のコードを呼ぶので、
+スナップショットも判定も画面と共通です。
+
+```cmd
+dotnet build tools\SpecViewer.Cli\SpecViewer.Cli.csproj
+
+rem すべての調査結果フォルダーを確認して CSV に出す
+tools\SpecViewer.Cli\bin\Debug\net10.0\SpecViewer.Cli.exe check --delay 300 --csv build\update-check-all.csv
+
+rem 1 フォルダーだけ
+SpecViewer.Cli.exe check --folder intune
+
+rem 反映（まず --dry-run で確認してから実行する）
+SpecViewer.Cli.exe apply-date --folder entra-ad-spec-sheets --source S-10 --dry-run
+SpecViewer.Cli.exe apply-date --folder entra-ad-spec-sheets --source S-10
+```
+
 ## 4. 読み込めるデータ
 
 フォルダー直下の HTML を名前で判別します。

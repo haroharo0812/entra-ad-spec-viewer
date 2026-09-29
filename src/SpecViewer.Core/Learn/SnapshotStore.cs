@@ -33,6 +33,11 @@ public sealed class SnapshotStore
         return s.Length == 0 ? "default" : s;
     }
 
+    /// <summary>
+    /// 保存先のキー。画面と CLI で同じ規則を使わないとスナップショットが分かれてしまうため、ここに集約する。
+    /// </summary>
+    public static string KeyFor(string folderName, int setIndex) => Sanitize($"{folderName}_{setIndex + 1}");
+
     public string PathFor(string sourceId) => Path.Combine(Folder, Sanitize(sourceId) + ".json");
 
     public SnapshotFile Load(string sourceId)
