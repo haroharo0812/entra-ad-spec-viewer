@@ -125,7 +125,8 @@ internal static class Program
                 int changed = results.Count(r => r.Status == UpdateStatus.ContentChanged);
                 int failed = results.Count(r => r.Status == UpdateStatus.Failed);
                 int unknown = results.Count(r => r.Status == UpdateStatus.Unknown);
-                Console.WriteLine($" 完了 → 更新あり {outdated} / 本文変更 {changed} / 日付不明 {unknown} / 失敗 {failed}");
+                int notChecked = results.Count(r => r.Status == UpdateStatus.NotChecked);
+                Console.WriteLine($" 完了 → 更新あり {outdated} / 本文変更 {changed} / 日付不明 {unknown} / 未取得 {notChecked} / 失敗 {failed}");
             }
         }
 
@@ -153,6 +154,9 @@ internal static class Program
             Console.WriteLine($"{g.Key,-42}出典 {g.Count(),3} / 更新あり {g.Count(x => x.Result.Status == UpdateStatus.Outdated),2}" +
                               $" / 本文変更 {g.Count(x => x.Result.Status == UpdateStatus.ContentChanged),2}" +
                               $" / 日付不明 {g.Count(x => x.Result.Status == UpdateStatus.Unknown),2}" +
+                              // 未取得（URL が無く 1 件も通信していない）を並べないと、「更新あり 0」が
+                              // 「確認したうえで最新」に見えてしまう。
+                              $" / 未取得 {g.Count(x => x.Result.Status == UpdateStatus.NotChecked),2}" +
                               $" / 失敗 {g.Count(x => x.Result.Status == UpdateStatus.Failed),2}");
         }
 

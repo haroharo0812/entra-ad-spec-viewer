@@ -574,7 +574,7 @@ public class SourceDateUpdaterTests
         Assert.Contains("2026-07-29", result.OldText);
 
         // 新しい日付はちょうど 1 か所だけに入る
-        Assert.Equal(1, System.Text.RegularExpressions.Regex.Matches(updated, "9999-12-31").Count);
+        Assert.Single(System.Text.RegularExpressions.Regex.Matches(updated, "9999-12-31"));
         // ほかの出典の行は変わっていない
         Assert.Contains("S-10", updated);
         Assert.Equal(

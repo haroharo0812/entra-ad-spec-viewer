@@ -6,3 +6,5 @@ publish/
 
 # 実行時に自動生成されるもの（tools\capture*.ps1 とテストが作る）
 build/dataset-probe.txt
+build/update-check-all.csv
+build/update-check-all.log

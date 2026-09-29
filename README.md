@@ -111,23 +111,24 @@ SpecViewer.Cli.exe apply-date --folder entra-ad-spec-sheets --source S-10
 - 章見出しは `div.doc > h2` でも `main > section > h2.ch` でも拾う
 - パラメータは「1 枚の大きな表＋区分行」でも「区分ごとに表を分割」でも読む（列構成は見出し行から取得）
 - 出典は `S-01` / `S01` / `R-12` 形式のほか、`No.／ページ名／URL` 形式の表も読む
+- URL 列の位置は成果物ごとに違う（最後の列とは限らない）ので見出しで探す。**URL 列が無い表は出典表として扱わない**——末尾の「未確認事項の一覧」のように ID 列だけを持つ表を出典に数えてしまうため
 
 `Desktop\Calude` 配下の 12 フォルダー・14 セットで実際に読み込んだ結果は次のとおりです（`build\dataset-probe.txt` はテスト実行時に自動生成）。
 
 | フォルダー | 章 | 表 | パラメータ | 出典 |
 | --- | ---: | ---: | ---: | ---: |
-| configmgr-spec-sheets | 25 | 34 | 626 | 63 |
-| dynamics365-spec-sheets（本編／PP 観点編） | 24 / 18 | 54 / 36 | 438 / 290 | 41 / 28 |
+| configmgr-spec-sheets | 25 | 34 | 626 | 57 |
+| dynamics365-spec-sheets（本編／PP 観点編） | 24 / 18 | 56 / 37 | 447 / 301 | 41 / 28 |
 | entra-ad-spec-sheets | 20 | 22 | 355 | 47 |
 | fabric-spec-sheets | 25 | 73 | 570 | 60 |
 | intune-spec-sheets | 25 | 48 | 554 | 43 |
 | m365-copilot-spec-sheets | 22 | 22 | 438 | 54 |
-| mde-spec-sheets | 26 | 46 | 607 | 63 |
-| oracle-database-spec-sheets | 26 | 53 | 459 | 69 |
+| mde-spec-sheets | 26 | 46 | 607 | 61 |
+| oracle-database-spec-sheets | 26 | 53 | 459 | 66 |
 | postgresql-spec-sheets | 27 | 56 | 587 | 65 |
 | powerplatform-spec-sheets | 16 | 35 | 337 | 39 |
 | windows-kitting-spec-sheets | 25 | 39 | 476 | 51 |
-| windows11-enterprise-spec-sheets（本編／レジストリ編） | 26 / 27 | 31 / 46 | 442 / 396 | 26 / 21 |
+| windows11-enterprise-spec-sheets（本編／レジストリ編） | 26 / 27 | 31 / 46 | 443 / 396 | 26 / 21 |
 
 ## 5. 構成
 
@@ -144,7 +145,7 @@ entra-ad-spec-viewer/
 │  │   └─ Export/           CSV 書き出し
 │  └─ SpecViewer.App/       WinForms（.NET 10）
 │      └─ Controls/         章本文のレンダラー（段落・表・注記ボックス）
-├─ tests/SpecViewer.Tests/  xUnit（158 件）
+├─ tests/SpecViewer.Tests/  xUnit（169 件）
 ├─ tools/                   画面キャプチャ・ショートカット作成の PowerShell
 ├─ build/make-icon.ps1      アプリアイコン（app.ico）の生成
 └─ build/screenshots/       動作確認時のスクリーンショット（15 枚）
@@ -161,7 +162,8 @@ dotnet test tests\SpecViewer.Tests\SpecViewer.Tests.csproj
 
 - `entra-ad-spec-sheets` を読み込んで **章 20・表 22・パラメータ 355 行・17 区分・出典 47 件・未確認 5 件・変更不可 13 件**、
   さらに**パラメータの出典 ID がすべて出典一覧に存在すること**を確認
-- ほかの 9 フォルダーについて既知の件数（configmgr 626/63、fabric 570/60、mde 607/63 など）と一致すること
+- ほかの 10 フォルダーについて既知の件数（configmgr 626/57、fabric 570/60、mde 607/61 など）と一致すること
+- 5 フォルダーで**出典の URL が 1 件も欠けていないこと**（URL 列が最後の列でない成果物の回帰防止）
 - 区分ごとに表が分かれた成果物（Fabric）でも、区分と行数の合計が一致すること
 - 更新確認まわり：Learn ページのメタ情報・本文抽出、記載日付の解釈、状態判定（更新あり／本文変更／再発行のみ）、
   スナップショットの世代管理、行差分、出典一覧表の日付セルだけを書き換えること（バックアップ作成・冪等）

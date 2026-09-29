@@ -551,13 +551,17 @@ public class OtherDatasetTests
 /// <summary>ほかの成果物でも既知の件数どおり読めることを確かめる（回帰防止）。</summary>
 public class KnownDatasetCountsTests
 {
+    // 出典件数は各成果物が冒頭で宣言している件数に合わせている（configmgr 57・mde 61・oracle 66 など）。
+    // 末尾の「未確認事項の一覧」のように ID 列を持つだけの表は出典に数えない。
     [Theory]
-    [InlineData("configmgr-spec-sheets", 626, 63)]
-    [InlineData("dynamics365-spec-sheets", 438, 41)]
+    [InlineData("configmgr-spec-sheets", 626, 57)]
+    [InlineData("dynamics365-spec-sheets", 447, 41)]
+    [InlineData("entra-ad-spec-sheets", 355, 47)]
     [InlineData("fabric-spec-sheets", 570, 60)]
     [InlineData("intune-spec-sheets", 554, 43)]
     [InlineData("m365-copilot-spec-sheets", 438, 54)]
-    [InlineData("mde-spec-sheets", 607, 63)]
+    [InlineData("mde-spec-sheets", 607, 61)]
+    [InlineData("oracle-database-spec-sheets", 459, 66)]
     [InlineData("postgresql-spec-sheets", 587, 65)]
     [InlineData("powerplatform-spec-sheets", 337, 39)]
     [InlineData("windows-kitting-spec-sheets", 476, 51)]
@@ -572,6 +576,31 @@ public class KnownDatasetCountsTests
         Assert.Equal(parameters, set.Parameters?.Rows.Count ?? 0);
         Assert.Equal(sources, set.Sources?.Entries.Count ?? 0);
         Assert.True((set.Spec?.Chapters.Count ?? 0) >= 15, $"{folderName} の章が少なすぎる");
+    }
+
+    /// <summary>
+    /// URL 列が最後の列でない成果物（Oracle・PostgreSQL・Power Platform）でも URL を拾えること。
+    /// 最後のセルだけを見ていた頃は、この 3 フォルダー 173 件が URL 無しになり更新確認の対象外になっていた。
+    /// </summary>
+    [Theory]
+    [InlineData("oracle-database-spec-sheets")]
+    [InlineData("postgresql-spec-sheets")]
+    [InlineData("powerplatform-spec-sheets")]
+    [InlineData("configmgr-spec-sheets")]
+    [InlineData("entra-ad-spec-sheets")]
+    public void 出典のURLが全件そろっている(string folderName)
+    {
+        var root = TestPaths.CaludeRoot;
+        if (root is null) return;
+        var folder = DatasetLoader.Inspect(Path.Combine(root, folderName));
+        if (folder is null) return;
+
+        var set = DatasetLoader.Load(folder.Sets[0]);
+        Assert.NotNull(set.Sources);
+
+        var withoutUrl = set.Sources!.Entries.Where(e => e.PrimaryUrl.Length == 0).Select(e => e.Id).ToList();
+        Assert.True(withoutUrl.Count == 0, $"{folderName}: URL が取れていない出典 {string.Join(", ", withoutUrl)}");
+        Assert.All(set.Sources.Entries, e => Assert.StartsWith("http", e.PrimaryUrl));
     }
 
     [Fact]
