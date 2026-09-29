@@ -79,9 +79,12 @@ public static class ValueVerifier
         ["IME"] = new[] { "Intune management extension" },
     };
 
-    // 「aka.ms/…」「config.office.com」のようなドメインは、本文抽出でリンク先 URL を
-    // 落としているため本文テキストには出てこない。照合語にしない。
-    private static readonly Regex DomainLike = new(@"^[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.(?:com|ms|net|org|io|jp|cloud)$", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+    // 「aka.ms/CopilotLicenseDetails」「config.office.com」のような URL は、本文抽出で
+    // リンク先を落としているため本文テキストには出てこない。ドメインだけでなく**パスも含めて**
+    // 伏せる（`CopilotLicenseDetails` のようなパス部分が語として残ると必ず「本文に無い語」になる）。
+    private static readonly Regex UrlLike = new(
+        @"(?:https?://)?[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.(?:com|ms|net|org|io|jp|cloud)(?:/[^\s、。）)（(]*)*",
+        RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
     private static readonly HashSet<string> Stopwords = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -102,7 +105,8 @@ public static class ValueVerifier
         // 日付は照合語にしない。Learn の本文は「July 25, 2025」のように書くので
         // 「2025-07-25」では一致せず、必ず「本文に無い語」になってしまう。
         // 伏せておかないと「07」「25」のような断片が数字として拾われる。
-        var masked = DatePattern.Replace(trimmed, m => new string('　', m.Length));
+        var masked = UrlLike.Replace(trimmed, m => new string('　', m.Length));
+        masked = DatePattern.Replace(masked, m => new string('　', m.Length));
 
         foreach (Match m in NumberPattern.Matches(masked))
         {
@@ -117,7 +121,6 @@ public static class ValueVerifier
         {
             var t = m.Value.Trim('.', '-', '_');
             if (t.Length < 3 || Stopwords.Contains(t)) continue;
-            if (DomainLike.IsMatch(t)) continue;
             if (!tokens.Contains(t)) tokens.Add(t);
         }
         return tokens;

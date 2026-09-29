@@ -739,12 +739,18 @@ public class ValueVerifierTests
     }
 
     [Fact]
-    public void ドメインは照合語にしない()
+    public void URLはパスまで含めて照合語にしない()
     {
-        // 本文抽出はリンク先 URL を落とすので、ドメインで照合すると必ず「本文に無い語」になる。
+        // 本文抽出はリンク先 URL を落とすので、URL で照合すると必ず「本文に無い語」になる。
+        // ドメインだけでなくパスも伏せないと、短縮 URL の末尾が語として残ってしまう。
         var tokens = ValueVerifier.Tokenize("Connectivity Test tool（connectivity.office.com）");
         Assert.DoesNotContain("connectivity.office.com", tokens);
         Assert.Contains("Connectivity", tokens);
+
+        var shortUrl = ValueVerifier.Tokenize("Copilot License Details 診断（aka.ms/CopilotLicenseDetails）");
+        Assert.DoesNotContain("CopilotLicenseDetails", shortUrl);
+        Assert.Contains("Copilot", shortUrl);
+        Assert.Contains("Details", shortUrl);
     }
 
     [Fact]
