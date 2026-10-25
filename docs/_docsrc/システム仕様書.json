@@ -1,0 +1,1220 @@
+{
+ "system": "調査結果ビューアー (SpecViewer)",
+ "doc": "システム仕様書",
+ "subtitle": "調査結果 3 点セット HTML を読み込む閲覧アプリ (SpecViewer) と補助 CLI の仕様",
+ "out": "../システム仕様書.pdf",
+ "cover": [
+  [
+   "版数",
+   "第 1.0 版"
+  ],
+  [
+   "発行日",
+   "2026-10-25"
+  ],
+  [
+   "対象",
+   "調査結果ビューアー 1.0.0 (SpecViewer.App) ／ 補助 CLI SpecViewer.Cli"
+  ],
+  [
+   "動作環境",
+   "Windows 10/11 (x64)・.NET 10 デスクトップランタイム"
+  ]
+ ],
+ "history": [
+  [
+   "第 1.0 版",
+   "2026-10-25",
+   "初版"
+  ]
+ ],
+ "chapters": [
+  {
+   "title": "システム概要",
+   "sections": [
+    {
+     "title": "目的",
+     "break": false,
+     "blocks": [
+      {
+       "p": "Desktop\\Calude 配下に作りためた調査結果 (技術仕様書・パラメータシート・出典一覧表の 3 点セット HTML) を、元の HTML を唯一の情報源として閲覧・検索できるようにする。あわせて、出典の Microsoft Learn ページの日付・本文の変化を検出し、見直すべき出典とパラメータを特定できるようにする。"
+      }
+     ]
+    },
+    {
+     "title": "対象業務と利用者",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "対象業務: 調査結果の参照、期日のある記述の確認、出典ページの更新確認と出典一覧表の日付更新。",
+        "利用者: 調査結果の作成者・参照者 (Windows PC の一般ユーザー権限)。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "範囲",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "区分",
+         "内容"
+        ],
+        "widths": [
+         "30mm",
+         "150mm"
+        ],
+        "rows": [
+         [
+          "対象",
+          "調査結果フォルダーの探索、3 点セット HTML の解析と表示、絞り込み・横断検索・期日抽出・CSV 出力、Learn ページの取得・判定・差分・スナップショット保存、出典一覧表の「文書更新日」セルの書き換え、CLI による一括確認・値の照合・一括反映"
+         ],
+         [
+          "対象外",
+          "本文・パラメータ値の編集 (人の判断が要るため行わない)、Word/Excel の扱い、データベース、利用者認証、定期実行の仕組み (アプリ内には無い)"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "前提",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "成果物が 3 点セットの体裁 (見出し・表・見出し行) に沿っていること。大きく外れた HTML は正しく読めない。",
+        "⑥ タブと CLI の check はインターネット接続が必要 (プロキシ認証が要る環境では失敗する)。",
+        "期日の抽出は YYYY-MM-DD と YYYY 年 M 月 D 日だけを対象とし、相対表現は拾わない。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "システム構成",
+   "sections": [
+    {
+     "title": "構成図",
+     "break": false,
+     "blocks": [
+      {
+       "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 330\" width=\"720\" font-family=\"Yu Gothic UI, Meiryo, sans-serif\" font-size=\"12\">\n<defs><marker id=\"a\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#52606d\"/></marker></defs>\n<rect x=\"10\" y=\"10\" width=\"740\" height=\"310\" fill=\"#f7f9fb\" stroke=\"#c9d1db\"/>\n<text x=\"20\" y=\"30\" fill=\"#52606d\">Windows PC</text>\n<rect x=\"30\" y=\"50\" width=\"200\" height=\"100\" rx=\"6\" fill=\"#e8eef7\" stroke=\"#6b84a8\"/>\n<text x=\"130\" y=\"72\" text-anchor=\"middle\" font-weight=\"bold\">SpecViewer.App</text>\n<text x=\"130\" y=\"90\" text-anchor=\"middle\">WinForms (net10.0-windows)</text>\n<text x=\"130\" y=\"108\" text-anchor=\"middle\">6 タブ・DocumentView</text>\n<text x=\"130\" y=\"126\" text-anchor=\"middle\">UpdateCheckView</text>\n<rect x=\"30\" y=\"190\" width=\"200\" height=\"70\" rx=\"6\" fill=\"#e8eef7\" stroke=\"#6b84a8\"/>\n<text x=\"130\" y=\"212\" text-anchor=\"middle\" font-weight=\"bold\">SpecViewer.Cli</text>\n<text x=\"130\" y=\"230\" text-anchor=\"middle\">check / verify / apply-date</text>\n<rect x=\"290\" y=\"90\" width=\"200\" height=\"130\" rx=\"6\" fill=\"#e6f2ec\" stroke=\"#5b8f74\"/>\n<text x=\"390\" y=\"112\" text-anchor=\"middle\" font-weight=\"bold\">SpecViewer.Core (net10.0)</text>\n<text x=\"390\" y=\"132\" text-anchor=\"middle\">Html / Parsing</text>\n<text x=\"390\" y=\"150\" text-anchor=\"middle\">Analysis (検索・期日)</text>\n<text x=\"390\" y=\"168\" text-anchor=\"middle\">Learn (取得・判定・差分・反映)</text>\n<text x=\"390\" y=\"186\" text-anchor=\"middle\">Export (CSV)</text>\n<line x1=\"230\" y1=\"110\" x2=\"290\" y2=\"140\" stroke=\"#52606d\" marker-end=\"url(#a)\"/>\n<line x1=\"230\" y1=\"225\" x2=\"290\" y2=\"190\" stroke=\"#52606d\" marker-end=\"url(#a)\"/>\n<rect x=\"550\" y=\"40\" width=\"185\" height=\"80\" rx=\"6\" fill=\"#fff\" stroke=\"#8a96a3\"/>\n<text x=\"642\" y=\"62\" text-anchor=\"middle\" font-weight=\"bold\">Desktop\\Calude\\*-spec-sheets</text>\n<text x=\"642\" y=\"80\" text-anchor=\"middle\">01_ / 02_ / 03_ (04_〜06_) HTML</text>\n<text x=\"642\" y=\"98\" text-anchor=\"middle\">index.html (表示名)</text>\n<text x=\"642\" y=\"114\" text-anchor=\"middle\" font-size=\"11\">03_ の日付セルだけ書き換え可</text>\n<rect x=\"550\" y=\"140\" width=\"185\" height=\"70\" rx=\"6\" fill=\"#fff\" stroke=\"#8a96a3\"/>\n<text x=\"642\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\">%LOCALAPPDATA%\\SpecViewer</text>\n<text x=\"642\" y=\"180\" text-anchor=\"middle\">settings.json</text>\n<text x=\"642\" y=\"198\" text-anchor=\"middle\">snapshots\\&lt;組&gt;\\&lt;出典ID&gt;.json</text>\n<rect x=\"550\" y=\"235\" width=\"185\" height=\"55\" rx=\"6\" fill=\"#fdf6e3\" stroke=\"#b08a2e\"/>\n<text x=\"642\" y=\"258\" text-anchor=\"middle\">インターネット</text>\n<text x=\"642\" y=\"276\" text-anchor=\"middle\">Microsoft Learn ほか (HTTPS)</text>\n<line x1=\"490\" y1=\"120\" x2=\"550\" y2=\"85\" stroke=\"#52606d\" marker-end=\"url(#a)\"/>\n<line x1=\"490\" y1=\"165\" x2=\"550\" y2=\"172\" stroke=\"#52606d\" marker-end=\"url(#a)\"/>\n<line x1=\"490\" y1=\"205\" x2=\"550\" y2=\"258\" stroke=\"#52606d\" marker-end=\"url(#a)\"/>\n</svg>",
+       "cap": "システム構成",
+       "desc": "画面 (App) と CLI は共通ライブラリ (Core) を使う。調査結果フォルダーは読み取りが基本で、出典一覧表の日付セルだけ書き換えることがある。設定とスナップショットは %LOCALAPPDATA%\\SpecViewer に置く。"
+      }
+     ]
+    },
+    {
+     "title": "技術スタック",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "内容"
+        ],
+        "widths": [
+         "40mm",
+         "140mm"
+        ],
+        "rows": [
+         [
+          "言語",
+          "C# (LangVersion latest、Nullable・ImplicitUsings 有効)"
+         ],
+         [
+          "フレームワーク",
+          ".NET 10 (App: net10.0-windows + Windows Forms、PerMonitorV2、既定フォント Yu Gothic UI 9pt。Core / CLI / テスト: net10.0)"
+         ],
+         [
+          "外部パッケージ",
+          "本体はなし (HTML スキャナー・LCS 差分とも自作)。テストのみ xUnit 2.9.3、xunit.runner.visualstudio 3.1.4、Microsoft.NET.Test.Sdk 17.14.1"
+         ],
+         [
+          "主な .NET API",
+          "HttpClient (GZip/Deflate/Brotli 解凍)、System.Text.Json、SHA256、Regex"
+         ],
+         [
+          "版",
+          "App 1.0.0 (AssemblyTitle / Product「調査結果ビューアー」、アイコン app.ico を EXE に埋め込み)"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "ソリューション・フォルダー構成",
+     "break": false,
+     "blocks": [
+      {
+       "code": "entra-ad-spec-viewer/\n├─ SpecViewer.slnx                 src 2 + tests 1 + tools 1\n├─ 起動.cmd                        publish が無ければ dotnet publish してから起動\n├─ publish/                        Release の発行物 (SpecViewer.App.exe)\n├─ src/\n│  ├─ SpecViewer.Core/   Html/ Parsing/ Analysis/ Learn/ Export/ Model/\n│  └─ SpecViewer.App/    MainForm・AppTheme・AppSettings、Controls/ (DocumentView・UpdateCheckView)\n├─ tests/SpecViewer.Tests/         xUnit\n├─ tools/                          SpecViewer.Cli、capture*.ps1、create-shortcut.ps1\n└─ build/                          make-icon.ps1、確認時のスクリーンショット・照合結果 CSV"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "機能仕様",
+   "sections": [
+    {
+     "title": "機能一覧",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "機能 ID",
+         "機能",
+         "画面 / 入口",
+         "主なクラス"
+        ],
+        "widths": [
+         "17mm",
+         "48mm",
+         "45mm",
+         "70mm"
+        ],
+        "rows": [
+         [
+          "F-01",
+          "調査結果フォルダーの探索・組の構成",
+          "起動・フォルダーを開く",
+          "DatasetLoader.Discover / Inspect"
+         ],
+         [
+          "F-02",
+          "3 点セットの解析",
+          "組の選択・F5",
+          "SpecParser・ParameterParser・SourceParser・HtmlScanner・HtmlText"
+         ],
+         [
+          "F-03",
+          "概要 (件数・文書情報)",
+          "① 概要",
+          "MainForm.PopulateOverview"
+         ],
+         [
+          "F-04",
+          "期日抽出",
+          "① 概要・期日 CSV",
+          "DeadlineScanner"
+         ],
+         [
+          "F-05",
+          "技術仕様書の表示・コピー",
+          "② 技術仕様書",
+          "DocumentView"
+         ],
+         [
+          "F-06",
+          "パラメータ絞り込み・詳細",
+          "③ パラメータ",
+          "MainForm.PopulateParameters"
+         ],
+         [
+          "F-07",
+          "出典一覧・逆引き",
+          "④ 出典",
+          "MainForm.PopulateSources"
+         ],
+         [
+          "F-08",
+          "横断検索",
+          "⑤ 横断検索",
+          "SearchIndex"
+         ],
+         [
+          "F-09",
+          "更新確認 (取得・判定・差分)",
+          "⑥ 更新確認、CLI check",
+          "LearnPageFetcher・UpdateChecker・SnapshotStore・TextDiff"
+         ],
+         [
+          "F-10",
+          "日付の書き戻し",
+          "⑥ 日付を HTML に反映、CLI apply-date",
+          "SourceDateUpdater"
+         ],
+         [
+          "F-11",
+          "値の照合",
+          "CLI verify",
+          "ValueVerifier"
+         ],
+         [
+          "F-12",
+          "CSV 出力",
+          "メニュー・各タブ・CLI",
+          "CsvWriter"
+         ],
+         [
+          "F-13",
+          "文字サイズ変更",
+          "表示メニュー",
+          "AppTheme.Scale・AppSettings"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "F-01 調査結果フォルダーの探索",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "入力: ルートフォルダー (実行ファイルから親をたどって entra-ad-spec-sheets を含むフォルダー → Desktop\\Calude → 実行フォルダー)。",
+        "処理: ルート直下を 1 階層走査 (bin・obj・node_modules・「.」始まりを除く)。*.html を名前順に並べ、技術仕様書・パラメータシート・出典一覧表の正規表現に合うものを数え、最大数だけ組を作る (n 番目どうしを第 n 編)。技術仕様書もパラメータシートも無いフォルダーは除く。表示名は index.html の title から「 一式」を除いたもの。",
+        "出力: SpecFolder の一覧 (各 SpecSet にファイルパス)。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "F-02 3 点セットの解析",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "技術仕様書: 入れ物 (main・section・div など) に降りて意味のある要素だけを順に取り出し、h2 を章、h3/h4 を見出し、p (class=tag はタグ行)、ul/ol、table、注記ボックス (class が note/tip → 注記、warn/warning/danger → 注意) に変換する。章見出しは div.doc 直下でも main > section > h2.ch でも拾う。冒頭の表はメタ情報。",
+        "パラメータシート: 見出しと表を文書順に集め、同じ見出し列構成の表群のうち行数合計が最大のものを本体にする (3 行未満なら空)。表が複数なら直前の見出しを区分、1 枚なら colspan の区分見出し行を区分にする。区分名「CODE｜名称（N 件）」を分解。区分が取れなければ ID の接頭辞 (英字 2〜5 文字) でまとめる。セルのタグをバッジとして行に集める。",
+        "出典一覧表: S-01 / S01 / R-12 形式の ID を持つ表を読み、URL 列が無い表は除く。列は見出しのキーワード順で探す (列の並び順ではない)。URL は見出しの URL 列 → 最後の列 → 行全体のリンク → 本文中の URL らしい文字列の順に探す。ID を持たない「No.／ページ名／URL」形式の表も読み、No. を ID にする。",
+        "例外: 読み込みの I/O 例外はメッセージで通知する。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "F-04 期日抽出",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "技術仕様書の全ブロック (注記の中を含む) を対象に、表は行ごと、それ以外は行・セルごとに日付を探す。パラメータは 3 列目以降の各セル。",
+        "日付が妥当でないもの、12 文字以下の断片 (日付だけのセル)、同じ日付＋同じ文の重複は除く。文は 220 文字で切る。期日順に並べる。",
+        "画面では本日との差で状態を決め、30 日以内を赤、120 日以内を黄色、経過を灰色にする。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "F-09 更新確認",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "入力: 組の出典 (URL を持つもの)、対象 ID (選択行のみの場合)、間隔 (ms)。",
+        "処理: 出典ごとに順番に GET (タイムアウト 30 秒、UA「SpecViewer/1.0 (+local document update checker)」、Accept-Language en-US/ja、リダイレクト追従)。HTML なら title・description・ms.service・original_content_git_url・ms.date・updated_at を取り、<main> の中 (h1 以降) をタグ除去した本文テキストと SHA-256 (16 進の先頭 16 文字) を作る。PDF・画像などは本文なし (IsBinary)。結果をスナップショットに保存し、前回分と比べて判定する (第 7 章)。1 件ごとに間隔分待つ。",
+        "出力: UpdateCheckResult (状態・備考・差分・影響パラメータ)。進捗ごとに行を更新。",
+        "例外: HTTP エラー・例外は Error に記録して「取得失敗」。中止は OperationCanceledException (そこまでは保存済み)。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "F-10 日付の書き戻し",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "入力: 出典 ID、新しい日付文字列 (画面は ms.date と updated_at から自動作成)。",
+        "処理: 出典表の見出し行 (URL 列を持つもの) から「文書更新日」列を探し (無ければ 3 列目)、該当 ID の行のそのセルだけを置き換える。元のセルの書き方 (「2024-12-19<br>（更新 2026-08-31）」「2026-06-23<br>(2026-08-14)」「2026-08-11／2026-09-09」「日付 1 つ」) の区切りと改行を引き継ぐ。変更があるときだけ <ファイル>.bak_yyyyMMddHHmmss を作ってから書く (同じ内容なら書かない＝冪等)。",
+        "出力: DateUpdateResult (更新有無・旧値・新値・メッセージ・バックアップパス)。画面は成功時に再読み込み。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "F-11 値の照合 (CLI verify)",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "パラメータの値から照合語 (数字・英字語) を取り出し、保存済みスナップショットの本文と突き合わせる。通信はしない。",
+        "日付は照合語にしない。2 桁以下の数字・ドメイン・URL は使わない。成果物の略記 (M365、HKLM など) は正式名でも照合する。数字はけた区切りの有無を吸収する。",
+        "1 行が複数の出典を挙げている場合はすべての本文を見る。判定は 一致 / 要確認 / 照合語なし / 本文なし。新しい値は決めない。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "F-12 CSV 出力",
+     "break": false,
+     "blocks": [
+      {
+       "p": "CsvWriter が UTF-8 (BOM 付き)・CRLF の CSV を作る。保存は SaveFileDialog で行い、既定名は「<組名>_パラメータ一覧.csv」「<組名>_出典一覧.csv」「<組名>_期日一覧.csv」「更新確認結果.csv」。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "画面仕様",
+   "sections": [
+    {
+     "title": "画面一覧",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "画面 ID",
+         "画面",
+         "クラス / ファイル",
+         "役割"
+        ],
+        "widths": [
+         "17mm",
+         "40mm",
+         "58mm",
+         "65mm"
+        ],
+        "rows": [
+         [
+          "S-00",
+          "メイン画面",
+          "MainForm.cs",
+          "メニュー・ツールバー・タブ・ステータスバー、読み込み"
+         ],
+         [
+          "S-01",
+          "① 概要",
+          "MainForm.BuildOverviewTab",
+          "件数カード・文書情報・期日"
+         ],
+         [
+          "S-02",
+          "② 技術仕様書",
+          "MainForm.BuildSpecTab、Controls/DocumentView.cs",
+          "目次・本文描画・コピー"
+         ],
+         [
+          "S-03",
+          "③ パラメータ",
+          "MainForm.BuildParameterTab",
+          "一覧・詳細"
+         ],
+         [
+          "S-04",
+          "④ 出典",
+          "MainForm.BuildSourceTab",
+          "一覧・詳細・逆引き"
+         ],
+         [
+          "S-05",
+          "⑤ 横断検索",
+          "MainForm.BuildSearchTab",
+          "検索"
+         ],
+         [
+          "S-06",
+          "⑥ 更新確認 (MS Learn)",
+          "Controls/UpdateCheckView.cs",
+          "取得・判定・日付反映"
+         ],
+         [
+          "共通",
+          "配色・フォント",
+          "AppTheme.cs",
+          "HTML 版に合わせた色、倍率付きフォント、一覧の体裁"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "画面遷移",
+     "break": false,
+     "blocks": [
+      {
+       "p": "機能説明書 2.2 のとおり。ジャンプは JumpToChapter (章アンカーまたは章名＋本文内の語)、JumpToParameter (ID)、JumpToSource (ID)。移動先の絞り込みは解除してから行を選ぶ。"
+      }
+     ]
+    },
+    {
+     "title": "入力項目の検証規則",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "画面",
+         "項目",
+         "規則"
+        ],
+        "widths": [
+         "40mm",
+         "40mm",
+         "100mm"
+        ],
+        "rows": [
+         [
+          "フォルダー選択",
+          "フォルダー",
+          "技術仕様書かパラメータシートの HTML があること"
+         ],
+         [
+          "③④⑤",
+          "キーワード",
+          "全角空白を半角にして空白で分割、大文字小文字を区別しない部分一致の AND"
+         ],
+         [
+          "②",
+          "目次の絞り込み",
+          "1 語の部分一致 (大文字小文字を区別しない)"
+         ],
+         [
+          "⑥",
+          "間隔 (ms)",
+          "0〜5000、100 刻み"
+         ],
+         [
+          "⑥",
+          "選択行だけ取得",
+          "1 行以上の選択が必要"
+         ],
+         [
+          "⑥",
+          "日付反映",
+          "取得済みの日付 (updated_at または ms.date) があること、出典一覧表の HTML が存在すること"
+         ],
+         [
+          "URL を開く",
+          "URL",
+          "http:// または https:// で始まること"
+         ],
+         [
+          "表示",
+          "文字の倍率",
+          "0.8〜1.8 に丸める"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "データ仕様",
+   "sections": [
+    {
+     "title": "データベース",
+     "break": false,
+     "blocks": [
+      {
+       "p": "データベースは使わない。入力は調査結果の HTML、出力は設定・スナップショット・CSV・(日付反映時の) 出典一覧表とそのバックアップである。"
+      }
+     ]
+    },
+    {
+     "title": "内部モデル",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "クラス",
+         "主な項目",
+         "説明"
+        ],
+        "widths": [
+         "32mm",
+         "93mm",
+         "55mm"
+        ],
+        "rows": [
+         [
+          "SpecFolder",
+          "Path, FolderName, DisplayName, Sets",
+          "調査結果フォルダー"
+         ],
+         [
+          "SpecSet",
+          "Name, FolderPath, SpecPath, ParameterPath, SourcePath, Spec, Parameters, Sources",
+          "3 点セットの組"
+         ],
+         [
+          "SpecDocument",
+          "FilePath, Title, Meta, Chapters, TableCount",
+          "技術仕様書 (出典一覧表の説明部分にも使う)"
+         ],
+         [
+          "DocChapter",
+          "Anchor, Title, Blocks, Sections",
+          "章"
+         ],
+         [
+          "DocBlock",
+          "Kind (Paragraph/Heading/Bullet/Numbered/Table/Note/Warning/Caption/Tagline), Runs, Table, Level, Children",
+          "本文ブロック"
+         ],
+         [
+          "DocTable / DocTableRow / DocCell",
+          "Headers, Rows, Caption / Cells, IsGroupHeader / Text, Tags, Links",
+          "表"
+         ],
+         [
+          "ParameterSheet",
+          "Title, Meta, Columns, Rows, Groups, UnconfirmedCount, FixedCount, SourceColumnIndex",
+          "パラメータシート"
+         ],
+         [
+          "ParameterRow",
+          "GroupCode, GroupLabel, Cells, Tags, Id, IsUnconfirmed, IsFixed",
+          "パラメータ 1 行"
+         ],
+         [
+          "ParameterGroup",
+          "Code, Label, Count",
+          "区分"
+         ],
+         [
+          "SourceList / SourceEntry",
+          "Entries, Narrative / Id, Title, Updated, Method, Note, Urls",
+          "出典一覧表・出典"
+         ],
+         [
+          "DeadlineItem",
+          "Date, Where, Text, Key, Kind",
+          "期日のある記述"
+         ],
+         [
+          "SearchHit",
+          "Kind (Chapter/Parameter/Source), Location, Title, Key, Snippet",
+          "検索結果"
+         ],
+         [
+          "UpdateCheckResult",
+          "SourceId, Title, Url, RecordedText, RecordedDate, RecordedPrimaryDate, LearnMsDate, LearnUpdatedAt, Status, Note, HttpStatus, LearnTitle, TitleChanged, Diff, FetchedAt, PreviousFetchedAt, AffectedParameters",
+          "更新確認 1 件"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "スナップショット JSON",
+     "break": false,
+     "blocks": [
+      {
+       "p": "保存先は %LOCALAPPDATA%\\SpecViewer\\snapshots\\<キー>\\<出典ID>.json。キーは「フォルダー名_編番号」(英数・-・. 以外は _ に置換)。1 ファイル = 1 出典で、History に新しい順で最大 5 世代を持つ。本文ハッシュが前回と同じなら世代を増やさず、最新世代の日時・HTTP 状態・エラー・日付・題名だけ更新する。インデント付き・日本語はそのまま。壊れたファイルは空として扱う。"
+      },
+      {
+       "table": {
+        "head": [
+         "項目 (SourceSnapshot)",
+         "型",
+         "説明"
+        ],
+        "widths": [
+         "45mm",
+         "30mm",
+         "105mm"
+        ],
+        "rows": [
+         [
+          "SourceId / Url",
+          "文字列",
+          "出典 ID と URL"
+         ],
+         [
+          "FetchedAt",
+          "日時",
+          "取得日時 (ローカル)"
+         ],
+         [
+          "HttpStatus / Error",
+          "int / 文字列 (null 可)",
+          "HTTP 状態と失敗理由"
+         ],
+         [
+          "Title / Description",
+          "文字列",
+          "<title> と meta description"
+         ],
+         [
+          "MsDate / UpdatedAt",
+          "文字列 yyyy-MM-dd (null 可)",
+          "meta ms.date / updated_at"
+         ],
+         [
+          "ContentHash / ContentLength / ContentText",
+          "文字列 / int / 文字列",
+          "本文の SHA-256 (16 文字)・文字数・本文テキスト (差分と値の照合に使う)"
+         ],
+         [
+          "IsBinary",
+          "bool",
+          "PDF 等で本文が取れない"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "設定ファイル",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "説明",
+         "既定値"
+        ],
+        "widths": [
+         "40mm",
+         "100mm",
+         "40mm"
+        ],
+        "rows": [
+         [
+          "LastFolder",
+          "最後に開いた調査結果フォルダー",
+          "空 (entra-ad を優先)"
+         ],
+         [
+          "Scale",
+          "文字の倍率 (読み込み時に 0.8〜1.8 に丸める)",
+          "1.0"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "保存先は %LOCALAPPDATA%\\SpecViewer\\settings.json。壊れていれば既定値で続行する。"
+      }
+     ]
+    },
+    {
+     "title": "CSV の項目",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "CSV",
+         "列"
+        ],
+        "widths": [
+         "35mm",
+         "145mm"
+        ],
+        "rows": [
+         [
+          "パラメータ一覧",
+          "区分コード・区分名・パラメータシートの各列・バッジ"
+         ],
+         [
+          "出典一覧",
+          "出典 ID・原題・文書更新日・取得方法・URL・主な参照箇所 などの出典の各項目"
+         ],
+         [
+          "期日一覧",
+          "期日・残日数・状態・区分・場所・内容"
+         ],
+         [
+          "更新確認結果",
+          "出典ID・原題・成果物の記載・Learn ms.date・Learn updated_at・状態・本文差分・影響パラメータ・備考・URL・取得日時"
+         ],
+         [
+          "CLI check / verify",
+          "フォルダー・編を加えた更新確認結果 / 照合結果"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "外部インターフェース",
+   "sections": [
+    {
+     "title": "外部サイト",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "相手",
+         "方式",
+         "内容"
+        ],
+        "widths": [
+         "45mm",
+         "30mm",
+         "105mm"
+        ],
+        "rows": [
+         [
+          "出典の URL (Microsoft Learn ほか)",
+          "HTTPS GET",
+          "メタ情報と本文の取得。タイムアウト 30 秒、リダイレクト追従、GZip/Deflate/Brotli。1 件ずつ順番に、既定 400 ms 間隔"
+         ]
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "OS との連携",
+     "break": false,
+     "blocks": [
+      {
+       "p": "ファイル・フォルダー・URL を既定のアプリで開く (ShellExecute)。クリップボードへのコピー (章本文・URL)。"
+      }
+     ]
+    },
+    {
+     "title": "コマンドライン",
+     "break": false,
+     "blocks": [
+      {
+       "p": "App に起動引数は無い。CLI は機能説明書第 10 章のとおり (check / verify / apply-date、--root・--folder・--delay・--csv・--changed-only・--all-sources・--source・--date・--dry-run)。引数なし・不明なコマンドは終了コード 1。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "処理仕様",
+   "sections": [
+    {
+     "title": "更新判定 (UpdateChecker.Apply)",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "順",
+         "状態",
+         "条件"
+        ],
+        "widths": [
+         "12mm",
+         "28mm",
+         "140mm"
+        ],
+        "rows": [
+         [
+          "1",
+          "取得失敗",
+          "最新スナップショットに Error がある (備考にエラー内容)"
+         ],
+         [
+          "2",
+          "日付不明",
+          "成果物の記載から日付が取れない、または Learn の日付 (ms.date、無ければ updated_at) が無い"
+         ],
+         [
+          "3",
+          "更新あり",
+          "Learn の日付 > 成果物の記載の最も古い日付 (備考「記事の日付が N 日新しい」)"
+         ],
+         [
+          "4",
+          "本文変更",
+          "前回分との行差分がある (備考「記事の日付は同じだが本文が変わっている」)"
+         ],
+         [
+          "5",
+          "最新",
+          "上記以外。ページ名が変わっていれば「ページ名が変わっている」、updated_at が記載の最も新しい日付より新しければ「ページ再発行あり (日付)。記事の日付は変わっていない」を備考に出す"
+         ],
+         [
+          "-",
+          "未取得",
+          "スナップショットが無い"
+         ]
+        ]
+       }
+      },
+      {
+       "ul": [
+        "成果物の記載の日付は「yyyy-MM-dd」「yyyy/M/d」「yyyy年M月d日」をすべて拾って並べ、最も古いものを比較に使う (主日付)。",
+        "updated_at はテンプレート更新などでも動くため、更新ありの判定には使わず備考にとどめる。",
+        "ページ名の変化は「 - Microsoft …」「| Microsoft …」以降を除いて部分一致しなければ変化とみなす。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "本文差分 (TextDiff)",
+     "break": false,
+     "blocks": [
+      {
+       "p": "行単位の LCS 差分。どちらかが 4,000 行を超える場合は集合の差でおおまかに出す。表示する差分行は最大 60 行で、超えた分は省略 (Truncated)。"
+      }
+     ]
+    },
+    {
+     "title": "横断検索 (SearchIndex)",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "組を読み込んだときに、章 (章名＋全ブロックの文)、パラメータ行 (全セル＋区分名＋バッジ)、出典 (全項目) の索引を作る。",
+        "全検索語を大文字小文字を区別せずに含むものを索引順に最大 500 件返す。",
+        "抜粋は先頭の検索語の位置の 35 文字前から最大 140 文字。見つからなければ先頭 140 文字。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Learn 本文の取り出し",
+     "break": false,
+     "blocks": [
+      {
+       "p": "<main>〜</main> の範囲 (無ければ全体) の、最初の h1 以降を対象にする。script・style・svg・noscript・コメントを除き、ブロック要素の終わりと br を改行、表のセル境界を「 | 」にしてタグを除去し、HTML 実体参照を戻して空白を詰める。PDF (先頭が %PDF) や text/html/xml/json 以外は本文なしとする。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "非機能",
+   "sections": [
+    {
+     "title": "性能",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "HTML の読み込みは組を選んだときと F5 のときだけ (読み込み済みの組は再解析しない)。",
+        "取得は 1 件ずつ順番に行い、既定 400 ms 空けてサーバーに負荷をかけない。",
+        "差分は 4,000 行を超えると簡易方式に切り替える。検索は最大 500 件。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "セキュリティ",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "利用者認証はない。管理者権限は不要。秘密情報は扱わない。",
+        "通信は⑥タブの取得ボタンと CLI check のときだけ。",
+        "成果物の書き換えは出典一覧表の「文書更新日」セルだけで、確認ダイアログとバックアップを必須にしている。本文・パラメータ値は書き換えない。",
+        "外部で開く URL は http/https に限る。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "ログ・エラー処理",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "ログファイルは作らない。結果はステータスバーとメッセージボックスで知らせる。",
+        "未処理例外は Application.ThreadException でメッセージ表示 (UnhandledExceptionMode.CatchException)。",
+        "設定ファイル・スナップショットの破損は既定値／空として扱い、動作を続ける。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "設定",
+   "sections": [
+    {
+     "title": "設定項目と固定値",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "値",
+         "場所"
+        ],
+        "widths": [
+         "55mm",
+         "55mm",
+         "70mm"
+        ],
+        "rows": [
+         [
+          "settings.json",
+          "LastFolder・Scale",
+          "%LOCALAPPDATA%\\SpecViewer"
+         ],
+         [
+          "取得タイムアウト",
+          "30 秒",
+          "LearnPageFetcher"
+         ],
+         [
+          "取得間隔 (既定)",
+          "400 ms (画面で 0〜5000)",
+          "UpdateCheckView / CLI --delay"
+         ],
+         [
+          "スナップショットの世代数",
+          "5",
+          "SnapshotStore.HistoryLimit"
+         ],
+         [
+          "差分の上限",
+          "4,000 行 / 表示 60 行",
+          "TextDiff"
+         ],
+         [
+          "検索の上限",
+          "500 件",
+          "SearchIndex.Search"
+         ],
+         [
+          "期日の強調",
+          "30 日以内 赤 / 120 日以内 黄",
+          "MainForm.PopulateDeadlines"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "接続文字列はない。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ビルド・配置・運用",
+   "sections": [
+    {
+     "title": "ビルド",
+     "break": false,
+     "blocks": [
+      {
+       "code": "dotnet build SpecViewer.slnx\ndotnet publish src\\SpecViewer.App\\SpecViewer.App.csproj -c Release -o publish\ndotnet build tools\\SpecViewer.Cli\\SpecViewer.Cli.csproj"
+      }
+     ]
+    },
+    {
+     "title": "配置・起動",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "起動.cmd が publish\\SpecViewer.App.exe を起動する (無ければ発行してから)。インストーラーはない。",
+        "tools\\create-shortcut.ps1 でデスクトップにショートカットを作る。アイコンは build\\make-icon.ps1 で生成した app.ico。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "運用",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "成果物を書き換えたら F5 で再読み込みする。",
+        "更新確認で「更新あり」が出たら原典を読み直して成果物を直し、⑥ タブまたは CLI apply-date で出典一覧表の日付を更新する。日付だけ直すと本文が古いままなので、CLI verify で値が本文に残っているかも確認する。",
+        "日付反映前のバックアップ (.bak_yyyyMMddHHmmss) は成果物フォルダーに残る。スナップショットは %LOCALAPPDATA%\\SpecViewer\\snapshots を消すと初期化される。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "テスト",
+   "sections": [
+    {
+     "title": "テストの種類と件数",
+     "break": false,
+     "blocks": [
+      {
+       "p": "tests\\SpecViewer.Tests (xUnit) に [Fact] 148 件・[Theory] 9 件 (InlineData 43 ケース) があり、実行単位では 191 件である (README の「177 件」は記述時点の数)。実行は dotnet test tests\\SpecViewer.Tests\\SpecViewer.Tests.csproj。実データが無い環境ではその分のテストを読み飛ばす。"
+      },
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "Fact / Theory",
+         "内容"
+        ],
+        "widths": [
+         "50mm",
+         "22mm",
+         "108mm"
+        ],
+        "rows": [
+         [
+          "LearnUpdateTests.cs",
+          "50 / 6",
+          "Learn のメタ情報・本文抽出、記載日付の解釈、状態判定 (更新あり・本文変更・再発行のみ)、スナップショットの世代管理、行差分、日付セルだけの書き換え (バックアップ・冪等)、値の照合"
+         ],
+         [
+          "AnalysisAndRealDataTests.cs",
+          "38 / 2",
+          "区分の集計、期日抽出、横断検索、CSV エスケープ、entra-ad-spec-sheets の実データ (章 20・表 22・パラメータ 355・17 区分・出典 47・未確認 5・変更不可 13・出典 ID の実在)、他フォルダーの既知件数、URL 欠落なし"
+         ],
+         [
+          "ParserTests.cs",
+          "35 / 1",
+          "技術仕様書・パラメータシート・出典一覧表のパーサー (構造の違い・列の位置・URL 列の無い表の除外など)"
+         ],
+         [
+          "HtmlLayerTests.cs",
+          "25 / 0",
+          "HTML スキャナー・インライン書式・入れ子タグ・表・バッジ"
+         ]
+        ]
+       }
+      },
+      {
+       "p": "画面の自動テストはない。画面は tools\\capture*.ps1 で撮影して確認している。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "制約事項・既知の課題",
+   "sections": [
+    {
+     "title": "制約事項",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "本文・パラメータ値の編集はできない。書き換えは出典一覧表の文書更新日セルのみ。",
+        "3 点セットの体裁から大きく外れた HTML (表が無い・見出し行が無いなど) は正しく読めない。",
+        "期日は YYYY-MM-DD と YYYY 年 M 月 D 日だけを拾う。",
+        "出典が「No.／ページ名／URL」形式の成果物では No. をそのまま出典 ID にする。",
+        "本文差分は前回このアプリで取得した内容との比較で、初回は差分が出ない。",
+        "プロキシ認証が要る環境では取得に失敗する。定期実行の仕組みは持たない。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "既知の課題",
+     "break": false,
+     "blocks": [
+      {
+       "ul": [
+        "⑥ タブの［最新情報を取得 (すべて)］は確認ダイアログなしで通信を始める。",
+        "README のテスト件数 (177 件) とスクリーンショット枚数の記載が現状と一致していない。",
+        "ツールバーの［調査結果］［編］の表示幅が狭く、長い名前は途中までしか見えない。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "付録",
+   "appendix": true,
+   "sections": [
+    {
+     "title": "ソースファイル一覧",
+     "break": false,
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "役割"
+        ],
+        "widths": [
+         "75mm",
+         "105mm"
+        ],
+        "rows": [
+         [
+          "App/Program.cs",
+          "エントリーポイント、未処理例外の表示"
+         ],
+         [
+          "App/MainForm.cs",
+          "メイン画面 (メニュー・ツールバー・① 〜 ⑤ タブ・読み込み・ジャンプ・CSV・倍率)"
+         ],
+         [
+          "App/Controls/DocumentView.cs",
+          "章本文のレンダラー (段落・表・注記・バッジ)、本文の語へのスクロール、プレーンテキスト化"
+         ],
+         [
+          "App/Controls/UpdateCheckView.cs",
+          "⑥ 更新確認タブ"
+         ],
+         [
+          "App/AppTheme.cs・AppSettings.cs",
+          "配色・フォント・一覧の体裁、settings.json"
+         ],
+         [
+          "Core/Html/HtmlScanner.cs・HtmlText.cs",
+          "最小 HTML スキャナー、インライン書式とテキスト化"
+         ],
+         [
+          "Core/Parsing/DatasetLoader.cs",
+          "フォルダー探索・組の構成・読み込み"
+         ],
+         [
+          "Core/Parsing/SpecParser.cs・ParameterParser.cs・SourceParser.cs",
+          "3 文書のパーサー"
+         ],
+         [
+          "Core/Model/DocumentModel.cs・DatasetModel.cs",
+          "モデル"
+         ],
+         [
+          "Core/Analysis/SearchIndex.cs・DeadlineScanner.cs",
+          "横断検索・期日抽出"
+         ],
+         [
+          "Core/Learn/LearnPageFetcher.cs・LearnModels.cs",
+          "Learn ページ取得とモデル"
+         ],
+         [
+          "Core/Learn/UpdateChecker.cs・SnapshotStore.cs・TextDiff.cs",
+          "判定・保存・差分"
+         ],
+         [
+          "Core/Learn/SourceDateUpdater.cs・ValueVerifier.cs",
+          "日付の書き戻し・値の照合"
+         ],
+         [
+          "Core/Export/CsvWriter.cs",
+          "CSV 書き出し"
+         ],
+         [
+          "tools/SpecViewer.Cli/Program.cs",
+          "CLI (check / verify / apply-date)"
+         ],
+         [
+          "tools/capture.ps1・capture-scenarios.ps1・capture-update-check.ps1",
+          "画面キャプチャ"
+         ],
+         [
+          "tools/create-shortcut.ps1、build/make-icon.ps1、起動.cmd",
+          "ショートカット作成・アイコン生成・起動"
+         ]
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
